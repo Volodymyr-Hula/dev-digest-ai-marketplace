@@ -121,7 +121,7 @@ Spec: [stage-1-extraction.md](stage-1-extraction.md), статус `approved`
 
 ## Хвиля 4. Оркестрація
 
-- [ ] **T-16** `run-plan`
+- [x] **T-16** `run-plan`
   - Files: `SDD/skills/run-plan/SKILL.md`, за потреби `SDD/skills/run-plan/references/`
   - Зміст: розділ 6 spec; назви полів і статусів звірено з файлами T-06, T-07, T-09–T-12
   - Covers: AC-06, AC-12
@@ -129,13 +129,13 @@ Spec: [stage-1-extraction.md](stage-1-extraction.md), статус `approved`
 
 ## Хвиля 5. Документація
 
-- [ ] **T-17** Документація плагінів
+- [x] **T-17** Документація плагінів
   - Files: `plugins/*/README.md`, `plugins/*/CHANGELOG.md`, `plugins/*/COMPATIBILITY.md`
   - Зміст: склад, приклад виклику, dependencies, межі прав із розділу 7. Для `SDD` ще: чому `spec-creator` це skill, де лежать файли фічі, що робить hook і як його вимкнути, що буває без команди перевірки, як підтвердити активну версію через ledger і `claude_code.plugin_loaded`. Мінімум для `SDD` 2.1.139, перевірено на 2.1.358. CHANGELOG 1.0.0 не згадує 1.1.0
   - Covers: AC-01, AC-07, AC-13
   - Check: checker для всіх плагінів; `validate --strict` без попереджень
 
-- [ ] **T-18** Документація репозиторію
+- [x] **T-18** Документація репозиторію
   - Files: `README.md`, `CONTRIBUTING.md`, `CODEOWNERS`, `docs/PLUGIN-GUIDELINES.md`, `docs/SECURITY.md`, `docs/RELEASES.md`
   - Зміст: CONTRIBUTING має перелік команд перед PR і крок «додати dependency». SECURITY забороняє секрети та абсолютні шляхи, описує дії після небезпечного release. RELEASES пояснює SemVer, tags `{plugin}--v{version}`, порядок випуску, update і повернення; ще не перевірені кроки позначено
   - Covers: AC-05, AC-15

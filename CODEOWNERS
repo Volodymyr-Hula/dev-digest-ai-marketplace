@@ -1,0 +1,7 @@
+# Every change needs a review by the owner of the path once the branch ruleset requires it.
+*                                   @Volodymyr-Hula
+
+/plugins/engineering-paved-path/    @Volodymyr-Hula
+/plugins/research-tools/            @Volodymyr-Hula
+/plugins/architecture-review/       @Volodymyr-Hula
+/plugins/sdd-engineering/           @Volodymyr-Hula
