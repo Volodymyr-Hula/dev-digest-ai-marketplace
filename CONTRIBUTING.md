@@ -14,6 +14,8 @@ plugins/<plugin>/
   evals/<case>/                     only in a plugin without dependencies
 evals/<case>/                       cases that need several plugins: prompt.md, graders/*.md, scaffold.sh
 scripts/check-plugins.mjs           static checks
+scripts/build-index.mjs             data of the catalog site
+site/                               the catalog site
 tests/                              tests of scripts and hooks
 docs/                               rules for authors
 ```
@@ -25,11 +27,15 @@ Only the folder of a plugin is installed. A file it needs must live inside it or
 You need Node 22 or newer and Claude Code. None of these commands calls a model.
 
 ```bash
+npm ci
 npm test
 npm run check
+npm run build:index
 claude plugin validate --strict .
 claude plugin validate --strict plugins/<plugin>
 ```
+
+`build:index` fails when the [catalog](docs/SITE-SPEC.md) could not show your plugin correctly. If you change `site/`, run its checks too; they are listed there.
 
 Try your change in a real session with the plugin and its dependencies loaded from disk:
 
