@@ -1,0 +1,18 @@
+{
+  "description": "Records which workflow step ran for a feature, for /sdd-engineering:workflow-retro.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Agent|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/ledger.mjs"],
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

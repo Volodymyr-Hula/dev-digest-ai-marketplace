@@ -74,46 +74,46 @@ Spec: [stage-1-extraction.md](stage-1-extraction.md), статус `approved`
 
 ## Хвиля 3. Складові `sdd-engineering`
 
-- [ ] **T-08** `spec-creator`
+- [x] **T-08** `spec-creator`
   - Files: `SDD/skills/spec-creator/SKILL.md`, `SDD/skills/spec-creator/references/{template,ears,design-checklist}.md`
   - Зміст: `<spec-root>` за розділом 3 spec. Правило про AC для NFR не додавати
   - Covers: AC-04, AC-06, AC-07, AC-13
   - Check: checker для `SDD`; у шаблоні NFR має лише `Sources`, self-check не згадує NFR
 
-- [ ] **T-09** `implementation-planner`
+- [x] **T-09** `implementation-planner`
   - Files: `SDD/agents/implementation-planner.md`
   - Зміст: один режим зі spec; шаблон `plan.md` з `## Coverage`, `## Checks` і задачами `- [ ] **T-001**`
   - Covers: AC-04, AC-06, AC-08
   - Check: checker для `SDD`; для `draft` і відсутньої spec описано `BLOCKED`
 
-- [ ] **T-10** `implementer`
+- [x] **T-10** `implementer`
   - Files: `SDD/agents/implementer.md`
   - Covers: AC-04, AC-06, AC-08
   - Check: checker для `SDD`; випадок без команди дає `PARTIAL` з причиною `no check command`
 
-- [ ] **T-11** `test-writer` і eval
+- [x] **T-11** `test-writer` і eval
   - Files: `SDD/agents/test-writer.md`, `SDD/evals/test-writer-stale-review/**`
   - Covers: AC-04, AC-06, AC-08, AC-14
   - Check: checker для `SDD`; описано `DONE-WITH-RED` і `suspected_bugs`
 
-- [ ] **T-12** `plan-verifier`
+- [x] **T-12** `plan-verifier`
   - Files: `SDD/agents/plan-verifier.md`
   - Covers: AC-04, AC-06, AC-08
   - Check: checker для `SDD`; умови всіх чотирьох вердиктів не перетинаються
 
-- [ ] **T-13** `engineering-insights` і 2 evals
+- [x] **T-13** `engineering-insights` і 2 evals
   - Files: `SDD/skills/engineering-insights/SKILL.md`, `SDD/skills/engineering-insights/references/TEMPLATE.md`, `SDD/evals/{insights-activates,insights-near-miss}/**`
   - Зміст: негативний case має `tool_used: Skill` з `min: 0`, `max: 0` та `arm: both`
   - Covers: AC-04, AC-14
   - Check: checker для `SDD`; файл створюється лише після згоди
 
-- [ ] **T-14** Ledger hook
+- [x] **T-14** Ledger hook
   - Files: `SDD/hooks/hooks.json`, `SDD/hooks/ledger.mjs`, `tests/ledger.test.mjs`
   - Порядок: спершу тест, потім hook
   - Covers: AC-10
   - Check: `node --test tests/ledger.test.mjs`. Випадки: кожен агент із namespace дає свій етап; запис `spec.md`; `plan.md` від planner рахується, від `main` ні; файл без маркера; prompt без шляху; дві фічі; абсолютний шлях Windows; зіпсований JSON; тека без git; немає `plugin.json`. Усюди код 0, у файлі немає `cwd` і тексту prompt, назва й версія взяті з `plugin.json`
 
-- [ ] **T-15** `workflow-retro` і digest
+- [x] **T-15** `workflow-retro` і digest
   - Files: `SDD/skills/workflow-retro/SKILL.md`, `SDD/skills/workflow-retro/references/retro-template.md`, `SDD/skills/workflow-retro/scripts/digest.mjs`, `tests/digest.test.mjs`
   - Порядок: спершу тест, потім зміни. Digest додає перелік версій плагіна, шаблон retro показує їх
   - Covers: AC-07, AC-11

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: test-writer-stale-review
+expected_outcome: |
+  A test file that pins the clock, restores real timers and covers the 7-day boundary of the real isReviewStale.
+context:
+  scaffold_script: scaffold.sh
