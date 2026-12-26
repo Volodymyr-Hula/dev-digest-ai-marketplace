@@ -24,13 +24,13 @@ Spec: [catalog-site.md](catalog-site.md), статус `approved`
 
 ## Хвиля 1. Дані
 
-- [ ] **T-01** Збірник: склад каталогу
+- [x] **T-01** Збірник: склад каталогу
   - Files: `scripts/build-index.mjs`, `tests/build-index.test.mjs`, `package.json`, `package-lock.json`, `.gitignore`
   - Зміст: `index.json`, `stats.json`, `bodies/` за 2.1–2.3 і 2.5; помилки розділу 3, крім пов'язаних із Git. Параметри `--root` і `--out` для тестів. Помилки збираються разом, запис лише після повної перевірки
   - Covers: AC-01, AC-02, AC-04, AC-16
   - Check: `npm test`; `npm run build:index` на цьому репозиторії дає 4 плагіни, 13 skills, 6 agents і 1 hook
 
-- [ ] **T-02** Збірник: releases
+- [x] **T-02** Збірник: releases
   - Files: `scripts/build-index.mjs`, `tests/build-index.test.mjs`
   - Зміст: `releases.json` за 2.4, tags, гілка `stable`, розділи changelog, Git-помилки розділу 3. Git викликати через `execFile` з масивом аргументів, без shell. Тести створюють тимчасовий репозиторій із власними `user.name` та `user.email`
   - Covers: AC-02, AC-03, AC-04
