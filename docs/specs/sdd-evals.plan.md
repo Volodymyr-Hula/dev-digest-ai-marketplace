@@ -77,12 +77,12 @@ Spec: [sdd-evals.md](sdd-evals.md), статус `approved`
 
 - [x] **T-14** По одному run дешевих і середніх cases, стеля $5
   - Звірити ціну з оцінкою, з'ясувати Q-02, полагодити cases, які падають через сам case
-- [ ] **T-15** Решта evals, по одному run, стеля разом із T-14 $15
+- [x] **T-15** Решта evals, по одному run, стеля разом із T-14 $15
   - `verifier-unmet-ac`, `run-plan-happy`, `run-plan-gate`; зупинка й розбір
   - Виправлення плагіна чи case лише за згодою користувача, потім повтор cases, яких воно торкнулося. Уже чекають на повтор після змін: 4 `architecture-*`, `test-writer-stale-review`, `retro-explicit`
   - `nfr-without-ac` на 1.0.0, 1 run
   - Covers: AC-07, AC-08, AC-09
-- [ ] **T-16** Baseline: 1 run `spec-and-plan`, рішення щодо Q-01, потім ще 4, стеля $7
+- [x] **T-16** Baseline: 1 run `spec-and-plan`, рішення щодо Q-01, потім ще 4, стеля $7
   - Лише після зеленого gate й на зафіксованому commit
   - Covers: AC-10
 - [ ] **T-17** Прогін користувача в цільовому проєкті, стеля $9
