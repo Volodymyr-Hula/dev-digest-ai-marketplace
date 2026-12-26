@@ -143,13 +143,13 @@ Spec: [stage-1-extraction.md](stage-1-extraction.md), статус `approved`
 
 ## Хвиля 6. Перевірка
 
-- [ ] **T-19** Повна статична перевірка й тестове встановлення
+- [x] **T-19** Повна статична перевірка й тестове встановлення
   - Files: лише виправлення знайденого
   - Кроки: `npm run check`, `npm test`, `validate --strict` для кореня й плагінів. Потім з окремою тимчасовою текою в `CLAUDE_CONFIG_DIR`: `claude plugin marketplace add <корінь репозиторію>`, `claude plugin install sdd-engineering@dev-digest-ai-marketplace`, `claude plugin list --json`. Особистий config не зачіпається. Порівняти склад і tools із розділами 2 і 7 spec
   - Covers: AC-01–AC-08, AC-10, AC-11, AC-14
   - Check: усі команди повертають 0; у списку 4 плагіни версії 1.0.0, увімкнені, без помилок; `digest.mjs` і файли з `references/` є у встановленій копії
 
-- [ ] **T-20** Одна сесія з моделлю
+- [x] **T-20** Одна сесія з моделлю
   - Files: немає в репозиторії; fixture у тимчасовій теці
   - Fixture: git-репозиторій із документом про шари, `spec/demo/spec.md` і `plan.md` з маркерами та незакоміченою зміною, що порушує одне правило
   - Запуск: `claude -p` із чотирма `--plugin-dir`, `--setting-sources project`, `--output-format stream-json --verbose`, дозволені лише Read, Grep, Glob, Skill, Agent і git для читання. Стеля витрат `--max-budget-usd 2`. Prompt просить запустити `architecture-review:architecture-reviewer` зі шляхом до плану й завантажити skill про шари
@@ -157,7 +157,7 @@ Spec: [stage-1-extraction.md](stage-1-extraction.md), статус `approved`
   - Check: в `init` є чотири плагіни, усі шість агентів і `run-plan`, немає `plugin_errors`; агент викликав `engineering-paved-path:onion-architecture`; знайдено порушення; у `spec/demo/ledger.jsonl` є рядок `review` з `plugin_version` 1.0.0
   - Якщо не пройшло: зберегти вивід, описати причину й зупинитися. Дозвіл охоплює один запуск, повтор лише після нової згоди користувача
 
-- [ ] **T-21** Підсумкова звірка
+- [x] **T-21** Підсумкова звірка
   - Files: позначки в цьому плані
   - Кроки: пройти AC-01–AC-16 і для кожного записати доказ у підсумок користувачу. Для AC-12, AC-13 і AC-15 перечитати файли. Порівняти стан DevDigest і цільового проєкту зі знімком, зробленим перед T-01; чужі зміни з паралельних сесій назвати окремо
   - Covers: AC-12, AC-13, AC-15, AC-16
