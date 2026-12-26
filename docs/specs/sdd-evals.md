@@ -160,7 +160,7 @@ Cases `nfr-without-ac` і `nfr-with-ac` описано в розділі 8 spec 
 | Input, output, cache read, cache write | `modelUsage` у trace, сума за моделями й окремо кожна модель |
 | API calls | Унікальні `message.id` відповідей у trace, з subagents |
 | Tool calls | Блоки `tool_use` у trace, з subagents |
-| Cost | `costUsd` run; `judgeCostUsd` окремо, у вартість workflow не входить |
+| Cost | `costUsd` run мінус `judgeCostUsd`: harness додає виклики судді, у вартість workflow вони не входять |
 | Latency | `durationSeconds`, запуск по одному (`-j 1`) |
 | Pass rate | Частка дійсних runs, де виконано S-01–S-08 |
 
@@ -246,6 +246,6 @@ Push у цільовий проєкт не робимо.
 | # | Питання або ризик | Рекомендація |
 |---|---|---|
 | Q-01 | `spec-creator` може не прийняти затвердження наперед і лишити `draft` | Перший run покаже. Тоді сценарій ділимо на два cases, spec і план, а вартість workflow рахуємо як суму |
-| Q-02 | Чи входить `judgeCostUsd` у `costUsd` run? | З'ясувати на першому run із суддею й записати в методику |
+| Q-02 | Чи входить `judgeCostUsd` у `costUsd` run? | З'ясовано в T-14: так, входить. `eval-stats.mjs` його віднімає |
 | Q-03 | Один run дорогих cases мало каже про надійність | Прийнято рішенням 2. У звіті писати «1 з 1», а не відсоток |
 | Q-04 | `tool_used` може не розрізнити два однакові запуски агента | Перевіряємо за ledger і `input_match` |

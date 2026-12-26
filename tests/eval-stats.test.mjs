@@ -41,6 +41,11 @@ test('a run without the plugins says nothing about them', () => {
   assert.match(one({ error: 'exit 1: sandbox required but unavailable' }).invalid, /sandbox/);
 });
 
+test('judge calls are taken out of the cost of a run', () => {
+  const r = one({ costUsd: 1, judgeCostUsd: 0.25 });
+  assert.deepEqual([r.costUsd, r.judgeCostUsd], [0.75, 0.25]);
+});
+
 test('a turn limit is a result of the plugin, not an invalid run', () => {
   const r = one({ error: 'hit max turns', graders: [{ name: 'a', passed: false }] });
   assert.equal(r.invalid, null);

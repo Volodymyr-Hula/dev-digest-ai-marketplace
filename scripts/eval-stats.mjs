@@ -70,7 +70,8 @@ export function collect(result, readFile, expected = MARKETPLACE_PLUGINS) {
         return {
           invalid: invalidReason(run, trace, expected),
           error: run.error ?? null,
-          costUsd: run.costUsd, judgeCostUsd: run.judgeCostUsd ?? 0, durationSeconds: run.durationSeconds, turns: run.turns,
+          // The harness reports the cost of a run with its judge calls; the workflow is measured without them.
+          costUsd: (run.costUsd ?? 0) - (run.judgeCostUsd ?? 0), judgeCostUsd: run.judgeCostUsd ?? 0, durationSeconds: run.durationSeconds, turns: run.turns,
           ...numbers,
           graders: (run.graders ?? []).map(({ name, passed, explanation }) => ({ name, passed, explanation: String(explanation ?? '').slice(0, 300) })),
         };
@@ -149,7 +150,7 @@ function report(files) {
   }
   const runs = cases.flatMap((c) => c.runs);
   const spent = (k) => runs.reduce((a, r) => a + (r[k] ?? 0), 0);
-  console.log(`\nspent $${spent('costUsd').toFixed(2)}, judge $${spent('judgeCostUsd').toFixed(2)}, ${runs.length} runs`);
+  console.log(`\nspent $${(spent('costUsd') + spent('judgeCostUsd')).toFixed(2)}, of it judge $${spent('judgeCostUsd').toFixed(2)}, ${runs.length} runs`);
   const partial = files.some((f) => f.partial);
   if (partial) console.log('partial result: a run was not started');
   const green = !partial && results.every((r) => r.status === 'PASS');

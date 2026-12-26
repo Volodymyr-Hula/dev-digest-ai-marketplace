@@ -13,7 +13,7 @@ Status: **not measured yet**. This page describes the method; the tables are fil
 | Input, output, cache read and cache write tokens, in total and per model | `modelUsage` in the trace |
 | API calls | distinct assistant messages in the trace, subagents included |
 | Tool calls | tool uses in the trace, subagents included |
-| Cost | `costUsd` of the run. Judge cost is recorded separately and is not part of the workflow |
+| Cost | `costUsd` of the run minus its `judgeCostUsd`: the harness includes judge calls, the workflow does not need them |
 | Latency | `durationSeconds`, one run at a time |
 | Pass rate | successful runs among valid runs |
 
