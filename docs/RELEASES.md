@@ -34,6 +34,12 @@ Before the first tags exist, an install takes the current copy from the marketpl
    claude plugin tag --push
    ```
 
+5. Rebuild the [catalog](SITE-SPEC.md), which reads the tags. Do the same after moving the `stable` branch:
+
+   ```bash
+   gh workflow run pages.yml --ref main
+   ```
+
 ## Update (*not rehearsed*)
 
 Refreshing the catalog and updating a plugin are two steps:
