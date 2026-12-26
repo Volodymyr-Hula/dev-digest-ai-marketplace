@@ -38,7 +38,7 @@ Spec: [catalog-site.md](catalog-site.md), статус `approved`
 
 ## Хвиля 2. Каркас сайту
 
-- [ ] **T-03** Vite, типи, маршрути, завантаження даних
+- [x] **T-03** Vite, типи, маршрути, завантаження даних
   - Files: `site/package.json`, `site/package-lock.json`, `site/tsconfig.json`, `site/vite.config.ts`, `site/index.html`, `site/public/favicon.svg`, `site/src/main.tsx`, `site/src/App.tsx`, `site/src/router.ts`, `site/src/data.ts`, `site/src/types.ts`, тести поруч
   - Зміст: base path і `SITE_BASE`; CSP додається лише у production build, бо dev server потребує inline script; build падає без JSON; розбір hash; перевірка `schemaVersion`; стани завантаження; title і focus після переходу
   - Covers: AC-08, AC-09, AC-10
