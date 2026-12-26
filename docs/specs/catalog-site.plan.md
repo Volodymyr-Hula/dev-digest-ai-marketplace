@@ -80,13 +80,13 @@ Spec: [catalog-site.md](catalog-site.md), статус `approved`
 
 ## Хвиля 5. CI і документи
 
-- [ ] **T-09** Workflows
+- [x] **T-09** Workflows
   - Files: `.github/workflows/validate.yml`, `.github/workflows/pages.yml`
   - Зміст: розділ 7. SHA перед записом звірити з tag через `gh api`. Команди такі самі, як у CONTRIBUTING
   - Covers: AC-13, AC-14
   - Check: YAML розбирається; усі `uses:` мають SHA; локально пройдено команди обох workflow; зламаний frontmatter у тимчасовій копії дає помилку
 
-- [ ] **T-10** Документи
+- [x] **T-10** Документи
   - Files: `docs/SITE-SPEC.md`, `README.md`, `CONTRIBUTING.md`, `docs/RELEASES.md`
   - Зміст: SITE-SPEC англійською: routes, поля даних, пошук, вимоги до сторінок, безпека, локальний запуск, ручні налаштування GitHub. У спільних файлах лише зміни з розділу 10 spec
   - Covers: AC-16
