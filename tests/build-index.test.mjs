@@ -146,6 +146,8 @@ const broken = {
   'folder of an unsupported kind': [() => write('plugins/app/commands/x.md', 'x'), /plugins\/app\/commands:1: the catalog cannot show/],
   'manifest field with components': [() => write('plugins/app/.claude-plugin/plugin.json', manifest('app', { mcpServers: {} })), /components set by "mcpServers"/],
   'hook without a command': [() => write('plugins/app/hooks/hooks.json', { hooks: { Stop: [{ hooks: [{ type: 'prompt' }] }] } }), /hook "Stop"/],
+  'hook with a matcher that is not text': [() => write('plugins/app/hooks/hooks.json', { hooks: { Stop: [{ matcher: { a: 1 }, hooks: [{ type: 'command', command: 'x' }] }] } }), /hook "Stop"/],
+  'hook with an argument that is not text': [() => write('plugins/app/hooks/hooks.json', { hooks: { Stop: [{ hooks: [{ type: 'command', command: 'x', args: [{}] }] }] } }), /hook "Stop"/],
   'no changelog section for the current version': [() => write('plugins/app/CHANGELOG.md', '# Changelog\n\n## 0.9.0\n\nOld.\n'), /no section for version 1\.0\.0/],
   'source outside the repository': [() => write('.claude-plugin/marketplace.json', { ...marketplace('base'), plugins: [{ name: 'base', source: '../base' }] }), /must be a folder of this repository/],
 };
@@ -225,6 +227,36 @@ test('origin/stable wins over a local branch, a plugin missing there has no stab
   git('checkout', '-q', 'main');
   builds();
   assert.equal(read('releases.json').plugins.app.stable, null);
+});
+
+test('a release made before the plugin folder moved, and a version with build metadata', () => {
+  git('tag', 'app--v1.0.0');
+  setVersion('app', '1.0.1+b1', { dependencies: ['mid'] });
+  commit();
+  git('tag', 'app--v1.0.1+b1');
+  git('mv', 'plugins/app', 'plugins/moved');
+  const market = marketplace('base', 'mid', 'app');
+  market.plugins[2].source = './plugins/moved';
+  write('.claude-plugin/marketplace.json', market);
+  write('CODEOWNERS', fs.readFileSync(file('CODEOWNERS'), 'utf8').replace('/plugins/app/', '/plugins/moved/'));
+  commit();
+  builds();
+  assert.deepEqual(read('releases.json').plugins.app.releases.map((r) => r.version), ['1.0.1+b1', '1.0.0']);
+});
+
+test('a heading inside nested code fences does not end the notes', () => {
+  const notes = '````md\n```\n## 0.1.0\n```\n## 0.2.0\n````\n\nThe end.';
+  write('plugins/app/CHANGELOG.md', `# Changelog\n\n## 1.0.0\n\n${notes}\n`);
+  builds();
+  assert.equal(read('releases.json').plugins.app.unreleasedNotes, notes);
+});
+
+test('runs when started through a linked folder', () => {
+  const link = path.join(path.dirname(root), 'linked');
+  fs.symlinkSync(path.dirname(builder), link, 'junction');
+  const r = spawnSync(process.execPath, [path.join(link, 'build-index.mjs'), '--root', root, '--out', out], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /ok: 3 plugins/);
 });
 
 test('fails: tag version differs from plugin.json at the tag', () => {

@@ -15,7 +15,8 @@ const names = (q: string, kind: Parameters<typeof search>[1] = null) => search(q
 
 test('finds by name, keyword, description and text', () => {
   expect(names('run-plan')[0]).toBe('app.skill.run-plan');
-  expect(names('foundation')).toEqual(['base']);
+  expect(names('foundation')).toEqual(['base', 'base.skill.rules']);
+  expect(names('base:rules')[0]).toBe('base.skill.rules');
   expect(names('layer')).toEqual(['base.skill.rules']);
   expect(names('zebras')).toEqual(['mid.agent.worker']);
   expect(names('posttooluse')).toEqual(['app.hook.PostToolUse']);
@@ -56,6 +57,16 @@ test('query and filter live in the address', async () => {
   await userEvent.click(screen.getByRole('radio', { name: 'Skills' }));
   expect(window.location.hash).toBe('#/search?q=rules&kind=skill');
   expect(screen.getByRole('link', { name: 'rules' }).getAttribute('href')).toBe('#/artifact/base.skill.rules');
+});
+
+test('texts load with the first query, not before', async () => {
+  serve(everything);
+  window.location.hash = '#/search';
+  render(<Page />);
+  expect(screen.getByText('7 results')).toBeTruthy();
+  expect(fetch).not.toHaveBeenCalled();
+  await userEvent.type(screen.getByRole('searchbox'), 'zebras');
+  expect(await screen.findByText('1 result for “zebras”')).toBeTruthy();
 });
 
 test('nothing found: names the query, resets the filter, lists the plugins', async () => {

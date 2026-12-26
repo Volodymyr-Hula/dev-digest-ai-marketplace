@@ -86,7 +86,6 @@ main { padding-block: 2rem 4rem; }
 .command { display: grid; gap: 0.5rem; justify-items: start; margin: 0 0 1rem; }
 .command code { width: 100%; padding: 0.65rem 0.75rem; background: var(--shade); border-left: 3px solid var(--accent); overflow-wrap: anywhere; }
 .command [role="status"] { font-size: 0.875rem; }
-.command [role="status"]:empty { display: none; }
 .notice { margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid var(--line); border-left: 3px solid var(--ink); background: var(--shade); }
 .notice p:last-child { margin: 0; }
 

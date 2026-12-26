@@ -81,7 +81,7 @@ Any problem stops the build with `file:line: message` and leaves no output: a br
 
 Anything else is "Not found". Routes are in the hash because GitHub Pages has no rewrite rules.
 
-**Search** covers names, keywords, descriptions and texts, in this order of weight. It matches the start of a word, and one mistake in words of four letters or more. All words must match. Texts load when the search page opens; if some fail, the page says so and searches the rest.
+**Search** covers names, keywords, descriptions and texts, in this order of weight. It matches the start of a word, and one mistake in words of four letters or more. All words must match. A component is also found by its full name and by the keywords of its plugin, below direct matches. Texts load with the first query; if some fail, the page says so and searches the rest.
 
 **Failures** stay as small as possible. Without `index.json` the page explains the problem and offers "Try again" and GitHub. Without another file only its block does.
 

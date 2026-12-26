@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Notice } from '../components/Notice';
 import { useResource } from '../data';
 import { artifactHref, pluginHref, replaceRoute, searchHref } from '../router';
@@ -9,7 +9,10 @@ const LABELS: Record<Kind, string> = { plugin: 'Plugins', skill: 'Skills', agent
 const NO_TEXTS = new Map<string, string>();
 
 export function SearchPage({ index, q, kind }: { index: CatalogIndex; q: string; kind: Kind | null }) {
-  const texts = useResource('texts', () => loadTexts(index));
+  // The texts are only needed once there is something to look for.
+  const [started, setStarted] = useState(false);
+  if (q.trim() && !started) setStarted(true);
+  const texts = useResource(started ? 'texts' : 'idle', async () => (started ? loadTexts(index) : { byId: NO_TEXTS, missing: 0 }));
   const byId = texts.status === 'ready' ? texts.data.byId : NO_TEXTS;
   const search = useMemo(() => createSearch(index, byId), [index, byId]);
   const results = search(q, kind);

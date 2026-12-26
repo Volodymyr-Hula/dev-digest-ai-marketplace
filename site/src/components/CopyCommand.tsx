@@ -6,6 +6,7 @@ export function CopyCommand({ command, label }: { command: string; label: string
   const [message, setMessage] = useState('');
 
   const copy = async () => {
+    setMessage(''); // so that a second copy is announced again
     try {
       await navigator.clipboard.writeText(command);
       setMessage('Copied');

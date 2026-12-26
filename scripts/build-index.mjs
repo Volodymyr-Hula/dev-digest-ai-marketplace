@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import semver from 'semver';
 import { LineCounter, parseDocument } from 'yaml';
 
@@ -209,14 +209,14 @@ export function buildCatalog(root) {
     if (!isObject(config.hooks) || !Object.keys(config.hooks).length) { report(file, 1, 'hooks is missing or empty'); return []; }
     return Object.entries(config.hooks).flatMap(([event, groups]) => {
       const valid = /^[A-Za-z]+$/.test(event) && Array.isArray(groups) && groups.length > 0
-        && groups.every((g) => Array.isArray(g?.hooks) && g.hooks.length > 0
-          && g.hooks.every((h) => h?.type === 'command' && isText(h.command) && (h.args === undefined || Array.isArray(h.args))));
-      if (!valid) { report(file, 1, `hook "${event}": the catalog can show only command hooks with a command`); return []; }
+        && groups.every((g) => (g?.matcher === undefined || typeof g.matcher === 'string') && Array.isArray(g?.hooks) && g.hooks.length > 0
+          && g.hooks.every((h) => h?.type === 'command' && isText(h.command) && (h.args === undefined || (Array.isArray(h.args) && h.args.every((a) => typeof a === 'string')))));
+      if (!valid) { report(file, 1, `hook "${event}": the catalog can show only command hooks with a command and a text matcher`); return []; }
       return [{
         id: `${plugin}.hook.${event}`, kind: 'hook', name: event, plugin, fullName: `${plugin}:${event}`,
         description: isText(config.description) ? config.description : `Runs on ${event}.`,
         invocation: 'automatic',
-        details: { event, groups: groups.map((g) => ({ matcher: g.matcher ?? '*', commands: g.hooks.map((h) => [h.command, ...(h.args ?? [])].join(' ')) })) },
+        details: { event, groups: groups.map((g) => ({ matcher: g.matcher || '*', commands: g.hooks.map((h) => [h.command, ...(h.args ?? [])].join(' ')) })) },
         sourcePath: file,
       }];
     });
@@ -289,7 +289,13 @@ export function buildCatalog(root) {
   return { problems, warnings, files };
 
   function versionAt(ref, plugin) {
-    const text = tryGit('show', `${ref}:${plugin.sourcePath}/.claude-plugin/plugin.json`);
+    // The folder of the plugin may have been another one at that time.
+    let folder = plugin.sourcePath;
+    try {
+      const { source } = JSON.parse(tryGit('show', `${ref}:${marketplaceFile}`)).plugins.find((p) => p.name === plugin.name);
+      folder = path.posix.normalize(source).replace(/\/$/, '');
+    } catch { /* no readable entry there: the current folder is the best guess */ }
+    const text = tryGit('show', `${ref}:${folder}/.claude-plugin/plugin.json`);
     if (text === null) return null;
     try { return JSON.parse(text).version ?? 'none'; } catch { return 'unreadable'; }
   }
@@ -307,7 +313,7 @@ export function buildCatalog(root) {
       const plugin = byName.get(name);
       if (!plugin) { warnings.push(`tag ${tag}: no such plugin in the marketplace, skipped`); continue; }
       const target = peeled || object;
-      if (semver.valid(version) !== version) { report(`tag ${tag}`, 1, 'version is not SemVer'); continue; }
+      if (!/^\d/.test(version) || !semver.valid(version)) { report(`tag ${tag}`, 1, 'version is not SemVer'); continue; }
       const actual = versionAt(target, plugin);
       if (actual !== version) { report(`tag ${tag}`, 1, `plugin.json at this tag has version ${actual ?? 'none'}`); continue; }
       tags.get(name).push({ version, tag, commit: target, date });
@@ -343,10 +349,12 @@ export function buildCatalog(root) {
 function changelogSections(text) {
   const sections = new Map();
   let current = null;
-  let fenced = false;
+  let fence = null;
   for (const line of text.split('\n')) {
-    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
-    const heading = fenced ? null : /^##\s+(.*)$/.exec(line);
+    const mark = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (mark && !fence) fence = mark;
+    else if (mark && mark[0] === fence[0] && mark.length >= fence.length) fence = null;
+    const heading = fence ? null : /^##\s+(.*)$/.exec(line);
     if (heading) {
       current = /^\[?v?(\d+\.\d+\.\d+[\w.+-]*)\]?/.exec(heading[1])?.[1] ?? null;
       if (current) sections.set(current, []);
@@ -380,4 +388,4 @@ function main(args) {
   return 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = main(process.argv.slice(2));
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) process.exitCode = main(process.argv.slice(2));

@@ -60,6 +60,12 @@ describe('Markdown step alone, before sanitize', () => {
   });
 });
 
+test('the whole chain ends with sanitize', () => {
+  // The Markdown step adds a class to code with a language; only sanitize removes it.
+  expect(toHtml('```ts\nx\n```', source, 'p-')).toContain('class=');
+  expect(renderMarkdown('```ts\nx\n```', source, 'p-')).not.toContain('class=');
+});
+
 test('raw HTML and placeholders stay readable', () => {
   expect(render('Use <slug> and <b>bold</b>.').textContent).toContain('Use <slug> and <b>bold</b>.');
 });

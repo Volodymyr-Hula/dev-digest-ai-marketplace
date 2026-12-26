@@ -41,9 +41,9 @@ export function createSearch(index: CatalogIndex, texts: Map<string, string>): (
   const byId = new Map(all.map((e) => [e.id, e]));
   const keywords = new Map(index.plugins.map((p) => [p.name, p.keywords.join(' ')]));
   const engine = new MiniSearch({
-    fields: ['name', 'keywords', 'description', 'text'],
+    fields: ['name', 'keywords', 'description', 'text', 'context'],
     searchOptions: {
-      boost: { name: 8, keywords: 4, description: 2, text: 1 },
+      boost: { name: 8, keywords: 4, description: 2, text: 1, context: 0.2 },
       combineWith: 'AND',
       prefix: true,
       fuzzy: (term) => (term.length >= 4 ? 1 : false),
@@ -53,6 +53,8 @@ export function createSearch(index: CatalogIndex, texts: Map<string, string>): (
     ...e,
     keywords: e.kind === 'plugin' ? keywords.get(e.id) : '',
     text: texts.get(e.id) ?? '',
+    // Finds a component by its full name and by the keywords of its plugin, below direct matches.
+    context: e.kind === 'plugin' ? '' : `${e.plugin} ${keywords.get(e.plugin)}`,
   })));
   return (query, kind) => {
     const found = query.trim() ? engine.search(query).map((r) => byId.get(r.id as string)!) : all;

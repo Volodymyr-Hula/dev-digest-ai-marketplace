@@ -13,7 +13,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.ref }}
+  # One group per commit on main: a queued run of a release commit must not be dropped.
+  group: validate-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
