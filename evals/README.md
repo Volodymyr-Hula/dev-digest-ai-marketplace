@@ -19,6 +19,8 @@ If `/tmp` is a tmpfs (`findmnt -T /tmp`), commands in the sandbox fail with `Rea
 export TMPDIR=~/.cache/evals-tmp && mkdir -p "$TMPDIR"
 ```
 
+Node must work inside the sandbox. An eval hides your home folder except the folders on `PATH`, so a Node installed there (nvm, a tarball) loses `npm` and `npx`, which are links to a folder next to `bin`: commands then fail with `npm: command not found`. Install Node system-wide, or put `node`, the `npm` package and small `npm` and `npx` wrapper scripts into one folder and put that on `PATH`.
+
 ## Run
 
 ```bash
