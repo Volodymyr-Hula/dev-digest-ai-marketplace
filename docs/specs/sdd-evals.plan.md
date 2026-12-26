@@ -21,7 +21,7 @@ Spec: [sdd-evals.md](sdd-evals.md), статус `approved`
 
 ## Хвиля 1. Середовище й інструменти
 
-- [ ] **T-01** WSL2
+- [x] **T-01** WSL2
   - Користувач: `wsl --install Ubuntu`, вхід у Claude Code всередині Ubuntu
   - Далі: Node 22, Claude Code тієї ж версії, `bubblewrap`, `socat`; клон репозиторію у файловій системі Ubuntu, а не на диску Windows
   - Covers: AC-03
@@ -58,18 +58,18 @@ Spec: [sdd-evals.md](sdd-evals.md), статус `approved`
 - [x] **T-09** Виправлення 4 cases `unit-testing`
   - Files: `plugins/engineering-paved-path/evals/**`
   - Covers: AC-03, AC-07
-- [ ] **T-10** `nfr-without-ac`, `nfr-with-ac` у гілці `feat/nfr-ac`
+- [x] **T-10** `nfr-without-ac`, `nfr-with-ac` у гілці `feat/nfr-ac`
   - Covers: AC-09
 
   Check для T-05–T-10: `npm run check`; приклади доброго й поганого результату для кожного `regex` у `tests/graders.test.mjs`; прогін case із заглушкою показує чотири плагіни (для `unit-testing` один), робочий scaffold і graders без помилок читання
 
 ## Хвиля 3. Документи й безкоштовна звірка
 
-- [ ] **T-11** `docs/COST-BASELINE.md`: методика, порожня таблиця з `not measured yet`
+- [x] **T-11** `docs/COST-BASELINE.md`: методика, порожня таблиця з `not measured yet`
   - Covers: AC-10
-- [ ] **T-12** CONTRIBUTING, `.gitignore`, `package.json`; у README двох плагінів і CHANGELOG згадка, що evals лежать у корені
+- [x] **T-12** CONTRIBUTING, `.gitignore`, `package.json`; у README двох плагінів і CHANGELOG згадка, що evals лежать у корені
   - Covers: AC-13
-- [ ] **T-13** Повний прогін усіх cases із заглушкою у WSL2
+- [x] **T-13** Повний прогін усіх cases із заглушкою у WSL2
   - Covers: AC-01, AC-03, AC-13
   - Check: 0 помилок завантаження, scaffold і sandbox. Падіння graders тут очікувані
 
