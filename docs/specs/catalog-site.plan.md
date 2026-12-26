@@ -66,13 +66,13 @@ Spec: [catalog-site.md](catalog-site.md), статус `approved`
 
 ## Хвиля 4. Сторінки й браузер
 
-- [ ] **T-07** Сторінки
+- [x] **T-07** Сторінки
   - Files: `site/src/pages/` (Home, Plugin, Artifact, WhatsNew, GettingStarted, NotFound), `site/src/App.tsx`, тести поруч
   - Зміст: розділ 4. Команда встановлення складається з назв плагіна й marketplace з `index.json`
   - Covers: AC-01, AC-03, AC-06, AC-10
   - Check: `npm run typecheck`, `npm test`, `npm run build`
 
-- [ ] **T-08** Тести в Chromium
+- [x] **T-08** Тести в Chromium
   - Files: `site/playwright.config.ts`, `site/e2e/catalog.spec.ts`, `site/package.json`
   - Зміст: сценарії на `vite preview` під base path: routes і перезавантаження, пошук і копіювання, підмінений шкідливий body, блокування inline script, недоступний `index.json`, 320 px, axe у двох темах, клавіатура. Очікувані version і dependencies читати з `plugin.json`, щоб підняття version не ламало тести
   - Covers: AC-05–AC-11

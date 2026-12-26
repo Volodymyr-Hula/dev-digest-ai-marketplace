@@ -3,7 +3,8 @@ import { renderMarkdown, resolveLink, sanitize, type Source, toHtml } from './re
 
 const source: Source = { path: 'plugins/app/skills/go/SKILL.md', repository: 'https://github.com/someone/market', commit: 'abc' };
 const blob = 'https://github.com/someone/market/blob/abc';
-const dom = (html: string) => new DOMParser().parseFromString(html, 'text/html').body;
+// Parsed the way the page inserts it. A whole document would move a leading script to its head.
+const dom = (html: string) => { const div = document.implementation.createHTMLDocument().createElement('div'); div.innerHTML = html; return div; };
 const render = (markdown: string) => dom(renderMarkdown(markdown, source, 'p-'));
 
 const HOSTILE = [
@@ -48,7 +49,7 @@ describe('Markdown step alone, before sanitize', () => {
 
   test.each([
     '[x](javascript:alert(1))', '[x](JaVaScRiPt:alert(1))', '[x](data:text/html;base64,AAAA)', '[x](vbscript:x)', '[x](//example.com)',
-    '![x](javascript:alert(1))', '[x](<java\tscript:alert(1)>)', '[x](file:///etc/passwd)', '[x](C:/x)',
+    '![x](javascript:alert(1))', '[x](<java\tscript:alert(1)>)', '[x](file:///etc/passwd)', '[x](q:/x)',
   ])('%s is not a link', (markdown) => {
     const root = dom(toHtml(markdown, source, 'p-'));
     for (const a of root.querySelectorAll('a')) expect(a.getAttribute('href')).toMatch(/^https:\/\/github\.com\/someone\/market\/blob\/abc\//);

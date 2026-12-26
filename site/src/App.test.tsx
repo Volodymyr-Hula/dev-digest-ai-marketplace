@@ -25,7 +25,7 @@ test.each([
   serve({ 'index.json': answer });
   render(<App />);
   expect((await screen.findByRole('alert')).textContent).toMatch(message);
-  expect(screen.getByRole('link', { name: /GitHub/ })).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'in the repository on GitHub' })).toBeTruthy();
   serve({ 'index.json': catalog });
   await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
   expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('market');
