@@ -30,13 +30,13 @@ Spec: [stage-1-extraction.md](stage-1-extraction.md), статус `approved`
 
 ## Хвиля 1. Каркас
 
-- [ ] **T-01** Каркас marketplace і чотирьох плагінів
+- [x] **T-01** Каркас marketplace і чотирьох плагінів
   - Files: `.claude-plugin/marketplace.json`, `plugins/*/.claude-plugin/plugin.json`, `plugins/*/LICENSE`, `LICENSE`, `.gitignore`, `package.json`
   - Зміст: версії 1.0.0 лише в `plugin.json`; `description` і `author` заповнено, інакше `--strict` дає попередження; dependencies за розділом 5 spec. У `LICENSE` рядок copyright DevDigest збережено, рядок власника додано. `package.json` без залежностей, scripts `check` і `test`
   - Covers: AC-01, AC-02
   - Check: `claude plugin validate --strict` повертає 0 для кореня й кожного плагіна
 
-- [ ] **T-02** Checker
+- [x] **T-02** Checker
   - Files: `scripts/check-plugins.mjs`, `tests/check-plugins.test.mjs`
   - Зміст: збіг назв і версій (AC-02); заборонені слова (AC-04); секрети, абсолютні шляхи, Context7 (AC-05); посилання `plugin:component` і наявність плагіна в dependencies (AC-06); відносні шляхи в Markdown (AC-07); кожен eval case має grader (AC-14). Помилка друкує `файл:рядок`
   - Covers: AC-02, AC-04, AC-05, AC-06, AC-07, AC-14

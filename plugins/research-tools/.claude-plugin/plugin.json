@@ -1,0 +1,16 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "Read-only research agent for codebase and web questions. Every finding cites a file and line or a fetched page.",
+  "author": {
+    "name": "Volodymyr Hula"
+  },
+  "homepage": "https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace/tree/main/plugins/research-tools",
+  "repository": "https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "read-only",
+    "evidence"
+  ]
+}

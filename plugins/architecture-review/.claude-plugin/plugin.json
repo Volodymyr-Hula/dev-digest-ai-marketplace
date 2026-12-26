@@ -1,0 +1,22 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "Read-only review of local changes against the architecture rules written down in the repository.",
+  "author": {
+    "name": "Volodymyr Hula"
+  },
+  "homepage": "https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace/tree/main/plugins/architecture-review",
+  "repository": "https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "review",
+    "read-only"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    }
+  ]
+}

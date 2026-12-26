@@ -1,0 +1,21 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Shared engineering skills: layered architecture, Fastify, Drizzle, PostgreSQL, Zod, React, React Testing Library, unit testing and Mermaid.",
+  "author": {
+    "name": "Volodymyr Hula"
+  },
+  "homepage": "https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace/tree/main/plugins/engineering-paved-path",
+  "repository": "https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "fastify",
+    "drizzle",
+    "postgresql",
+    "zod",
+    "react",
+    "testing",
+    "mermaid"
+  ]
+}

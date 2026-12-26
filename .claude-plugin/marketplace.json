@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "dev-digest-ai-marketplace",
+  "description": "Plugins for spec-driven development with Claude Code.",
+  "owner": {
+    "name": "Volodymyr Hula"
+  },
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared engineering skills: layered architecture, Fastify, Drizzle, PostgreSQL, Zod, React, React Testing Library, unit testing and Mermaid."
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "Read-only research agent for codebase and web questions. Every finding cites a file and line or a fetched page."
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "Read-only review of local changes against the architecture rules written down in the repository."
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec-driven development workflow: spec, plan, implementation, tests, independent review and retrospective."
+    }
+  ]
+}
