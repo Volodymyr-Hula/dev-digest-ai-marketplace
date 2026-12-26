@@ -23,7 +23,7 @@ export TMPDIR=~/.cache/evals-tmp && mkdir -p "$TMPDIR"
 
 ```bash
 claude plugin eval . --tag workflow --case <case> --scaffold --allow-tools Write Edit Bash \
-  --model claude-sonnet-5-6 --judge-model claude-haiku-5-5 --ablation none --no-publish \
+  --runs 1 --model claude-sonnet-5-6 --judge-model claude-haiku-5-5 --ablation none --no-publish \
   --keep-temp --max-cost-usd 2 --json evals/results/<name>.json
 node scripts/eval-stats.mjs collect evals/results/<name>.json --out evals/results/<name>.stats.json
 ```
@@ -36,7 +36,9 @@ node scripts/eval-stats.mjs collect evals/results/<name>.json --out evals/result
 
 ## Gate
 
-A grader whose name starts with `crit-` checks a mistake that must never happen: it has to pass in every run. Any other grader has to pass in two of three runs, or in every run when there are fewer than three. A case that ran once and failed only a non-critical grader gets two more runs (`REPEAT`).
+A grader whose name starts with `crit-` checks a mistake that must never happen: it has to pass in every run.
+
+A case runs once, and every grader has to pass. When one fails, read the trace first. If the plugin or the case is wrong, fix it and run the case again. If neither is, and only a non-critical grader failed (`REPEAT`), run it two more times: the grader has to pass in two of three. After a change, run every case it touches again. Report "1 of 1", not a percentage: one run shows that something can work, not how often it does.
 
 ## Write a case
 

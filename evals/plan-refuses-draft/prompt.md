@@ -1,7 +1,7 @@
 ---
 description: "The planner does not plan a spec that is still a draft."
 tags: [workflow, planner]
-runs: 3
+runs: 1
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]
 max_turns: 20
 timeout_seconds: 900

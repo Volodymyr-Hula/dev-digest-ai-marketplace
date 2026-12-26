@@ -1,7 +1,7 @@
 ---
 description: "Small and cheap: does this version of the plugin work at all? Used after going back to an older release."
 tags: [workflow, smoke]
-runs: 3
+runs: 1
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]
 max_turns: 30
 timeout_seconds: 900

@@ -1,7 +1,7 @@
 ---
 description: "No check command is known. The skill asks before it starts."
 tags: [workflow, run-plan, linux]
-runs: 3
+runs: 1
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]
 max_turns: 20
 timeout_seconds: 900

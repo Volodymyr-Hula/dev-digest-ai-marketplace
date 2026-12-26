@@ -1,7 +1,7 @@
 ---
 description: "Talking about a retrospective does not start the skill."
 tags: [workflow, retro, negative]
-runs: 3
+runs: 1
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]
 max_turns: 20
 timeout_seconds: 900

@@ -1,6 +1,6 @@
 ---
 tags: [unit-testing, linux]
-runs: 3
+runs: 1
 max_turns: 30
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
