@@ -27,13 +27,13 @@ Spec: [sdd-evals.md](sdd-evals.md), статус `approved`
   - Covers: AC-03
   - Check: eval із заглушкою й дозволом на Bash стартує без відмови sandbox
 
-- [ ] **T-02** `eval-stats.mjs`
+- [x] **T-02** `eval-stats.mjs`
   - Files: `scripts/eval-stats.mjs`, `tests/eval-stats.test.mjs`, `tests/fixtures/eval-stats/`
   - Спершу тести. Метрики, gate, cost per successful workflow, permutation test, відмова на `plugin_errors` і `partial`. Trace зберігає поруч із результатом, бо тимчасову теку прибирають
   - Covers: AC-05
   - Check: `node --test`; числа на fixture збігаються з порахованими вручну
 
-- [ ] **T-03** `eval-ref.sh` і заглушка для тестів
+- [x] **T-03** `eval-ref.sh` і заглушка для тестів
   - Files: `scripts/eval-ref.sh`, `tests/helpers/fake-api.mjs`, `tests/eval-ref.test.mjs`
   - Covers: AC-06
   - Check: на двох commits із різним текстом skill завантажується правильний; `git status` і список worktree після запуску ті самі
