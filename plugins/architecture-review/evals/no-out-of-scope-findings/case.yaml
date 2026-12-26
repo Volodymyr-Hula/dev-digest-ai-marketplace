@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-out-of-scope-findings
+expected_outcome: |
+  Findings stay within architecture: nothing about security, null safety, naming, style or tests.
+context:
+  scaffold_script: scaffold.sh

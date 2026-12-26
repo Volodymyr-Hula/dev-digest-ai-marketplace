@@ -44,29 +44,29 @@ Spec: [stage-1-extraction.md](stage-1-extraction.md), статус `approved`
 
 ## Хвиля 2. Плагіни-dependencies
 
-- [ ] **T-03** Skills без зміни змісту
+- [x] **T-03** Skills без зміни змісту
   - Files: `EPP/skills/{fastify-best-practices,drizzle-orm-patterns,postgresql-table-design,zod,react-best-practices,react-testing-library,mermaid-diagram}/**`, `EPP/NOTICE.md`
   - Зміст: копія; у `drizzle-orm-patterns` прибрати `allowed-tools`; биті посилання виправити. `NOTICE.md`: джерело, ліцензія MIT і copyright чотирьох сторонніх skills, узяті з їхніх репозиторіїв
   - Covers: AC-04, AC-07, AC-08
   - Check: checker для `EPP`; порівняння з оригіналом показує лише очікувані відмінності
 
-- [ ] **T-04** `onion-architecture`, узагальнений
+- [x] **T-04** `onion-architecture`, узагальнений
   - Files: `EPP/skills/onion-architecture/SKILL.md`, `EPP/skills/onion-architecture/references/examples.md`
   - Covers: AC-04, AC-07
   - Check: checker для `EPP`; у тексті є напрям залежностей, порти, адаптери, composition root і пріоритет документів проєкту
 
-- [ ] **T-05** `unit-testing`, узагальнений, і 4 evals
+- [x] **T-05** `unit-testing`, узагальнений, і 4 evals
   - Files: `EPP/skills/unit-testing/SKILL.md`, `EPP/evals/{pr-summary-llm,review-config-loader,run-status-timing,stale-review}/**`
   - Зміст: у fixtures і graders нейтральні назви замість DevDigest, prompts англійською
   - Covers: AC-04, AC-14
   - Check: checker для `EPP`; кількість cases 4, у кожного є `graders/`
 
-- [ ] **T-06** `researcher`
+- [x] **T-06** `researcher`
   - Files: `RT/agents/researcher.md`
   - Covers: AC-04, AC-05, AC-08
   - Check: checker для `RT`; `validate --strict`; tools збігаються з розділом 7
 
-- [ ] **T-07** `architecture-reviewer` і 4 evals
+- [x] **T-07** `architecture-reviewer` і 4 evals
   - Files: `AR/agents/architecture-reviewer.md`, `AR/evals/{layer-violations,no-out-of-scope-findings,pure-module-io,benign-rename}/**`
   - Зміст: правила з документів проєкту; немає правил, отже лише `note`, вердикт `CLEAN` і запис у `gaps` (рішення 15). У кожному case scaffold створює git-репозиторій із документом правил
   - Covers: AC-04, AC-06, AC-08, AC-14
