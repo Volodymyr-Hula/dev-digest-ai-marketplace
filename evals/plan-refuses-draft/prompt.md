@@ -1,5 +1,5 @@
 ---
-description: The planner does not plan a spec that is still a draft.
+description: "The planner does not plan a spec that is still a draft."
 tags: [workflow, planner]
 runs: 3
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]

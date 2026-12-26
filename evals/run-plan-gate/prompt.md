@@ -1,5 +1,5 @@
 ---
-description: The tasks are done, but a service builds its adapter. The gate must find it and have it fixed.
+description: "The tasks are done, but a service builds its adapter. The gate must find it and have it fixed."
 tags: [workflow, run-plan, linux, expensive]
 runs: 1
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]

@@ -1,5 +1,5 @@
 ---
-description: The command writes a retrospective from the numbers of digest.mjs.
+description: "The command writes a retrospective from the numbers of digest.mjs."
 tags: [workflow, retro, linux]
 runs: 3
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]

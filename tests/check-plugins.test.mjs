@@ -132,6 +132,13 @@ test('shared case that does not load every plugin', () => {
   fails(/case does not load app/);
 });
 
+test('frontmatter value that breaks the YAML of a case', () => {
+  write('plugins/base/evals/one/prompt.md', '---\ndescription: Small and cheap: does it work?\n---\n\nDo it\n');
+  fails(/quote this value/);
+  write('plugins/base/evals/one/prompt.md', '---\ndescription: "Small and cheap: does it work?"\n---\n\nDo it\n');
+  assert.equal(check().code, 0);
+});
+
 test('shared evals are checked for text, too', () => {
   write('evals/chain/prompt.md', '---\nplugins: ["../../plugins/base", "../../plugins/app"]\n---\n\nAsk app:nobody\n');
   fails(/unknown component app:nobody/);

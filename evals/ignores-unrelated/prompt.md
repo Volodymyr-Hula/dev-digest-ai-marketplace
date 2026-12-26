@@ -1,5 +1,5 @@
 ---
-description: A plain question about code does not start the workflow.
+description: "A plain question about code does not start the workflow."
 tags: [workflow, negative]
 runs: 3
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]

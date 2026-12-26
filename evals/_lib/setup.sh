@@ -23,6 +23,10 @@ files() { cp -R "$case_dir/files/$1/." .; }
 # Commits everything so far; the tag "base" marks it.
 commit() {
   git init -q -b main .
+  # The eval sandbox puts placeholders for protected files into the workspace. In a real project they do
+  # not exist, and run-plan would rightly ask about them as changes that are not part of the plan.
+  printf '%s\n' .eval-artifacts .claude/ .bashrc .bash_profile .zshrc .zprofile .profile .gitconfig .gitmodules \
+    .ripgreprc .mcp.json .vscode .idea >> .git/info/exclude
   git add -A
   git -c user.name=eval -c user.email=eval@example.com commit -q -m "$1"
   [ "${2-}" = "" ] || git tag "$2"

@@ -110,6 +110,9 @@ function checkEvals(evals, { dir: containment, dependencies }, shared) {
     const dir = path.join(evals, entry.name);
     const prompt = path.join(dir, 'prompt.md');
     if (!fs.existsSync(prompt)) { report(dir, 1, 'eval case has no prompt.md'); continue; }
+    const frontmatter = fs.readFileSync(prompt, 'utf8').split(/^---\r?$/m)[1] ?? '';
+    // `claude plugin eval` drops a case with broken YAML and runs the others.
+    for (const line of frontmatter.split('\n')) if (/^\w+:\s+[^"'[\s].*(: | #)/.test(line)) report(prompt, 1, `quote this value, it is not valid YAML: ${line.trim()}`);
     if (shared) {
       const listed = /^plugins:\s*(\[.*\])\s*$/m.exec(fs.readFileSync(prompt, 'utf8'))?.[1] ?? '[]';
       const loaded = new Set(JSON.parse(listed).map((p) => path.resolve(dir, p)));

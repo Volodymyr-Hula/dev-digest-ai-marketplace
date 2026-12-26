@@ -8,4 +8,4 @@ First version, extracted from DevDigest.
 
 - `architecture-reviewer` agent. Rules come from the documents of the repository under review.
 - Without written rules the verdict is `CLEAN` with an entry in `gaps`.
-- Four eval cases. They have not been run in this form yet.
+- Eval cases are in `evals/` of the marketplace repository, not in the plugin.

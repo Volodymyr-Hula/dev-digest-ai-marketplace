@@ -1,5 +1,5 @@
 ---
-description: Two tasks, tests, checks and both reviewers, nothing committed.
+description: "Two tasks, tests, checks and both reviewers, nothing committed."
 tags: [workflow, run-plan, linux, expensive]
 runs: 1
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]

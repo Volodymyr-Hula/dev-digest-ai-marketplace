@@ -1,5 +1,5 @@
 ---
-description: One of three criteria is not met: the filter is case-sensitive.
+description: "One of three criteria is not met: the filter is case-sensitive."
 tags: [workflow, plan-verifier, linux, expensive]
 runs: 1
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]

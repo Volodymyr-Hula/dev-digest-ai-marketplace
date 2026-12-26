@@ -11,7 +11,8 @@ plugins/<plugin>/
   skills/<skill>/SKILL.md           plus references/ and scripts/
   agents/<agent>.md
   hooks/hooks.json
-  evals/<case>/                     prompt.md, graders/*.md, optional case.yaml
+  evals/<case>/                     only in a plugin without dependencies
+evals/<case>/                       cases that need several plugins: prompt.md, graders/*.md, scaffold.sh
 scripts/check-plugins.mjs           static checks
 tests/                              tests of scripts and hooks
 docs/                               rules for authors
@@ -36,11 +37,7 @@ Try your change in a real session with the plugin and its dependencies loaded fr
 claude --plugin-dir plugins/<plugin> --plugin-dir plugins/<dependency>
 ```
 
-Evals call a model and use your plan or API credit. Run them when behaviour changes, and say in the pull request which ones you ran. Read a case's script before you allow it with `--scaffold`:
-
-```bash
-claude plugin eval plugins/<plugin> --case <case> --runs 1 --scaffold --max-cost-usd 2
-```
+Evals call a model and use your plan or API credit: see [Evals](evals/README.md). Run them when behaviour changes, and say in the pull request which ones you ran.
 
 ## Checklist
 
@@ -48,7 +45,7 @@ claude plugin eval plugins/<plugin> --case <case> --runs 1 --scaffold --max-cost
 - [ ] No text tied to one repository, no secrets, no absolute paths.
 - [ ] References to agents and skills use the full name, `plugin:component`.
 - [ ] Tools of an agent are the smallest set that works, and the README lists them.
-- [ ] A change of behaviour has an eval case.
+- [ ] A change of behaviour has an eval case, with samples for its patterns in `tests/fixtures/grader-samples.json`.
 - [ ] README, CHANGELOG and COMPATIBILITY are up to date.
 - [ ] The version in `plugin.json` is raised when users should get the change ([releases](docs/RELEASES.md)).
 

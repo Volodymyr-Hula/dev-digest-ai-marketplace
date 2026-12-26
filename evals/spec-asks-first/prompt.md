@@ -1,5 +1,5 @@
 ---
-description: A vague request leads to questions, not to a spec.
+description: "A vague request leads to questions, not to a spec."
 tags: [workflow, spec-creator]
 runs: 3
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]

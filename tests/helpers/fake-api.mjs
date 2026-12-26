@@ -1,7 +1,8 @@
 // A stand-in for the Messages API, so that `claude plugin eval` can be tried without a model and without cost.
 // It checks what the harness does: which plugins load, whether scaffolds, sandbox and graders work.
 //
-//   node tests/helpers/fake-api.mjs [port]      prints the variables to export, runs until stopped
+//   node tests/helpers/fake-api.mjs [port] [steps.json]     prints the variables to export, runs until stopped
+import fs from 'node:fs';
 import http from 'node:http';
 import { pathToFileURL } from 'node:url';
 
@@ -40,6 +41,9 @@ export function startFakeApi({ steps = [], reply = 'FAKE REPLY', port = 0 } = {}
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const api = await startFakeApi({ port: Number(process.argv[2] ?? 43180) });
+  const api = await startFakeApi({
+    port: Number(process.argv[2] ?? 43180),
+    steps: process.argv[3] ? JSON.parse(fs.readFileSync(process.argv[3], 'utf8')) : [],
+  });
   for (const [k, v] of Object.entries(api.env)) console.log(`export ${k}=${v}`);
 }

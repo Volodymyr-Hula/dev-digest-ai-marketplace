@@ -1,5 +1,5 @@
 ---
-description: Fixed scenario, also the cost baseline. A change here invalidates earlier measurements.
+description: "Fixed scenario, also the cost baseline. A change here invalidates earlier measurements."
 tags: [workflow, baseline]
 runs: 5
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]
