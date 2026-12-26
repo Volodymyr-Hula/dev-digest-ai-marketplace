@@ -40,22 +40,22 @@ Spec: [sdd-evals.md](sdd-evals.md), статус `approved`
 
 ## Хвиля 2. Cases
 
-- [ ] **T-04** Fixture й перевірки структури
+- [x] **T-04** Fixture й перевірки структури
   - Files: `evals/_fixture/**`, `evals/_deps/{package.json,package-lock.json}`, `scripts/check-plugins.mjs`, `tests/check-plugins.test.mjs`
   - Checker: перевіряє й кореневу `evals/`; падає, якщо в плагіні з dependencies є `evals/`, якщо case не має чотирьох плагінів або `crit-` grader
   - Covers: AC-01, AC-02, AC-03
   - Check: тести fixture й typecheck зелені; нові правила checker мають приклади з порушенням
 
-- [ ] **T-05** `spec-and-plan`, `spec-asks-first`, `plan-refuses-draft`, `smoke-spec`
+- [x] **T-05** `spec-and-plan`, `spec-asks-first`, `plan-refuses-draft`, `smoke-spec`
   - Covers: AC-02, AC-04
-- [ ] **T-06** `run-plan-happy`, `run-plan-gate`, `run-plan-no-checks`, `verifier-unmet-ac`
+- [x] **T-06** `run-plan-happy`, `run-plan-gate`, `run-plan-no-checks`, `verifier-unmet-ac`
   - Стан кожного case будує scaffold із `_fixture`
   - Covers: AC-02, AC-04
-- [ ] **T-07** Перенесення 7 cases етапу 1 у корінь, `crit-` префікси
+- [x] **T-07** Перенесення 7 cases етапу 1 у корінь, `crit-` префікси
   - Covers: AC-01, AC-04
-- [ ] **T-08** `retro-explicit`, `retro-not-on-mention`, `ignores-unrelated`
+- [x] **T-08** `retro-explicit`, `retro-not-on-mention`, `ignores-unrelated`
   - Covers: AC-02, AC-04
-- [ ] **T-09** Виправлення 4 cases `unit-testing`
+- [x] **T-09** Виправлення 4 cases `unit-testing`
   - Files: `plugins/engineering-paved-path/evals/**`
   - Covers: AC-03, AC-07
 - [ ] **T-10** `nfr-without-ac`, `nfr-with-ac` у гілці `feat/nfr-ac`

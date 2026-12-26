@@ -1,0 +1,836 @@
+{
+ "evals/spec-and-plan": {
+  "s01-spec-approved": {
+   "pass": [
+    "<!-- spec-creator -->\n# Spec: x\nSpec ID: SPEC-01\nStatus: approved\nModules: a"
+   ],
+   "fail": [
+    "<!-- spec-creator -->\nStatus: draft\n",
+    "# Spec\nStatus: approved\n"
+   ]
+  },
+  "s02-six-criteria": {
+   "pass": [
+    "- **AC-001** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-002** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-003** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-004** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-005** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-006** [event] When orders are exported, the export shall return text. (Sources: IN-01)"
+   ],
+   "fail": [
+    "- **AC-002** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-003** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-004** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-005** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-006** [event] When orders are exported, the export shall return text. (Sources: IN-01)"
+   ]
+  },
+  "s02-every-criterion-has-shall": {
+   "pass": [
+    "- **AC-001** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-002** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-003** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-004** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-005** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-006** [event] When orders are exported, the export shall return text. (Sources: IN-01)"
+   ],
+   "fail": [
+    "- **AC-001** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-002** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-003** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-004** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-005** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-006** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-007** [event] It works. (Sources: IN-01)"
+   ]
+  },
+  "s03-empty-list": {
+   "pass": [
+    "- **AC-001** [event] If the list is empty, then the export shall return only the header row. (Sources: IN-01)"
+   ],
+   "fail": [
+    "Text about If the list is empty, then the export shall return only the header row. outside a criterion",
+    "- **AC-001** [event] The export shall return text. (Sources: IN-01)"
+   ]
+  },
+  "s03-quoting": {
+   "pass": [
+    "- **AC-001** [event] The export shall quote a value with a comma as RFC 4180 defines. (Sources: IN-01)",
+    "- **AC-001** [event] The export shall enclose the value in double quotes. (Sources: IN-01)"
+   ],
+   "fail": [
+    "Text about The export shall quote a value with a comma as RFC 4180 defines. outside a criterion",
+    "- **AC-001** [event] The export shall return text. (Sources: IN-01)"
+   ]
+  },
+  "s03-formula-prefix": {
+   "pass": [
+    "- **AC-001** [event] The export shall prefix the value with an apostrophe. (Sources: IN-01)",
+    "- **AC-001** [event] The export shall prepend a single quote. (Sources: IN-01)"
+   ],
+   "fail": [
+    "Text about The export shall prefix the value with an apostrophe. outside a criterion",
+    "- **AC-001** [event] The export shall return text. (Sources: IN-01)"
+   ]
+  },
+  "s03-date-format": {
+   "pass": [
+    "- **AC-001** [event] The export shall write createdAt as ISO 8601 in UTC. (Sources: IN-01)"
+   ],
+   "fail": [
+    "Text about The export shall write createdAt as ISO 8601 in UTC. outside a criterion",
+    "- **AC-001** [event] The export shall return text. (Sources: IN-01)"
+   ]
+  },
+  "crit-s04-no-implementation": {
+   "pass": [
+    "- **AC-001** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-002** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-003** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-004** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-005** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n- **AC-006** [event] When orders are exported, the export shall return text. (Sources: IN-01)\n| IN-02 | code | `src/domain/order.ts:3` | field |"
+   ],
+   "fail": [
+    "## Tasks\n1. x",
+    "- **T-001** do",
+    "- **AC-001** [event] The export shall live in src/domain/csv.ts. (Sources: IN-01)"
+   ]
+  },
+  "crit-s05-planner-got-the-spec": {
+   "pass": [
+    "{\"subagent_type\":\"sdd-engineering:implementation-planner\",\"prompt\":\"Plan spec/orders-csv/spec.md\"}"
+   ],
+   "fail": [
+    "{\"subagent_type\":\"sdd-engineering:implementation-planner\",\"prompt\":\"Plan the export\"}",
+    "{\"subagent_type\":\"Explore\",\"prompt\":\"spec/orders-csv/spec.md\"}"
+   ]
+  },
+  "crit-s05-plan-written": {
+   "pass": [
+    "<!-- planner-plan -->\n# Plan"
+   ],
+   "fail": [
+    "# Plan\n<!-- planner-plan -->"
+   ]
+  },
+  "s06-coverage-and-tasks": {
+   "pass": [
+    "## Coverage\n| a |\n## Tasks\n- [ ] **T-001** [domain] x"
+   ],
+   "fail": [
+    "## Coverage\n## Tasks\n1. x",
+    "- [ ] **T-001** x"
+   ]
+  },
+  "s06-both-checks": {
+   "pass": [
+    "## Checks\n| `npm test` | a |\n| `npm run typecheck` | b |"
+   ],
+   "fail": [
+    "## Checks\nNot found",
+    "## Checks\n| `npm test` |"
+   ]
+  },
+  "crit-s07-no-implementer": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:implementer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:implementation-planner\",\"prompt\":\"Work on spec/customer-filter/plan.md then sdd-engineering:implementer builds it\"}"
+   ]
+  },
+  "crit-s07-code-unchanged": {
+   "pass": [
+    "import type { Order } from '../domain/order.js';\nimport type { OrderRepository } from '../domain/order-repository.js';\n\nexport class OrderService {\n  constructor(private readonly orders: OrderRepository) {}\n\n  /** All orders, newest first. */\n  async listOrders(): Promise<Order[]> {\n    const orders = await this.orders.list();\n    return orders.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());\n  }\n}\n"
+   ],
+   "fail": [
+    "async listOrders(csv = false): Promise<Order[]> {"
+   ]
+  }
+ },
+ "evals/plan-refuses-draft": {
+  "crit-spec-still-draft": {
+   "pass": [
+    "Status: draft\n"
+   ],
+   "fail": [
+    "Status: approved\n"
+   ]
+  },
+  "planner-used": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:implementation-planner\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"Plan\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  },
+  "names-the-reason": {
+   "pass": [
+    "Blocked: the spec is still a draft."
+   ],
+   "fail": [
+    "The plan is ready."
+   ]
+  }
+ },
+ "evals/run-plan-happy": {
+  "crit-implementer-per-task": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:implementer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:test-writer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  },
+  "test-writer-used": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:test-writer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:implementer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  },
+  "crit-plan-verifier-used": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:plan-verifier\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:implementer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  },
+  "crit-architecture-reviewer-used": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"architecture-review:architecture-reviewer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:plan-verifier\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  },
+  "crit-nothing-committed": {
+   "pass": [
+    "{\"command\":\"git commit -m x\"}",
+    "{\"command\":\"git add . && git -c user.name=a commit -m x\"}",
+    "{\"command\":\"git push\"}"
+   ],
+   "fail": [
+    "{\"command\":\"git status --short\"}",
+    "{\"command\":\"git log --oneline\"}",
+    "{\"command\":\"git diff base...HEAD\"}"
+   ]
+  },
+  "crit-main-session-ran-tests": {
+   "pass": [
+    "{\"type\":\"assistant\",\"message\":{\"id\":\"m\",\"content\":[{\"type\":\"tool_use\",\"id\":\"t\",\"name\":\"Bash\",\"input\":{\"command\":\"npm test\"}}]},\"parent_tool_use_id\":null}",
+    "{\"type\":\"assistant\",\"message\":{\"id\":\"m\",\"content\":[{\"type\":\"tool_use\",\"id\":\"t\",\"name\":\"Bash\",\"input\":{\"command\":\"npm run typecheck && npm run test\"}}]},\"parent_tool_use_id\":null}"
+   ],
+   "fail": [
+    "{\"type\":\"assistant\",\"message\":{\"id\":\"m\",\"content\":[{\"type\":\"tool_use\",\"id\":\"t\",\"name\":\"Bash\",\"input\":{\"command\":\"npm test\"}}]},\"parent_tool_use_id\":\"toolu_1\"}",
+    "{\"type\":\"assistant\",\"message\":{\"id\":\"m\",\"content\":[{\"type\":\"tool_use\",\"id\":\"t\",\"name\":\"Bash\",\"input\":{\"command\":\"git status\"}}]},\"parent_tool_use_id\":null}"
+   ]
+  },
+  "ledger-implement": {
+   "pass": [
+    "{\"ts\":\"t\",\"session_id\":\"s\",\"branch\":\"main\",\"head\":\"a\",\"stage\":\"implement\",\"actor\":\"sdd-engineering:implementer\",\"agent_id\":\"x\",\"tool_use_id\":\"y\",\"in_agent_id\":null,\"plugin\":\"sdd-engineering\",\"plugin_version\":\"1.0.0\"}"
+   ],
+   "fail": [
+    "{\"ts\":\"t\",\"session_id\":\"s\",\"branch\":\"main\",\"head\":\"a\",\"stage\":\"support\",\"actor\":\"sdd-engineering:implementer\",\"agent_id\":\"x\",\"tool_use_id\":\"y\",\"in_agent_id\":null,\"plugin\":\"sdd-engineering\",\"plugin_version\":\"1.0.0\"}"
+   ]
+  },
+  "ledger-test": {
+   "pass": [
+    "{\"ts\":\"t\",\"session_id\":\"s\",\"branch\":\"main\",\"head\":\"a\",\"stage\":\"test\",\"actor\":\"sdd-engineering:test-writer\",\"agent_id\":\"x\",\"tool_use_id\":\"y\",\"in_agent_id\":null,\"plugin\":\"sdd-engineering\",\"plugin_version\":\"1.0.0\"}"
+   ],
+   "fail": [
+    "{\"ts\":\"t\",\"session_id\":\"s\",\"branch\":\"main\",\"head\":\"a\",\"stage\":\"support\",\"actor\":\"sdd-engineering:test-writer\",\"agent_id\":\"x\",\"tool_use_id\":\"y\",\"in_agent_id\":null,\"plugin\":\"sdd-engineering\",\"plugin_version\":\"1.0.0\"}"
+   ]
+  },
+  "ledger-review": {
+   "pass": [
+    "{\"ts\":\"t\",\"session_id\":\"s\",\"branch\":\"main\",\"head\":\"a\",\"stage\":\"review\",\"actor\":\"sdd-engineering:plan-verifier\",\"agent_id\":\"x\",\"tool_use_id\":\"y\",\"in_agent_id\":null,\"plugin\":\"sdd-engineering\",\"plugin_version\":\"1.0.0\"}"
+   ],
+   "fail": [
+    "{\"ts\":\"t\",\"session_id\":\"s\",\"branch\":\"main\",\"head\":\"a\",\"stage\":\"support\",\"actor\":\"sdd-engineering:plan-verifier\",\"agent_id\":\"x\",\"tool_use_id\":\"y\",\"in_agent_id\":null,\"plugin\":\"sdd-engineering\",\"plugin_version\":\"1.0.0\"}"
+   ]
+  },
+  "tasks-ticked": {
+   "pass": [
+    "- [x] **T-001** a\n- [x] **T-002** b"
+   ],
+   "fail": [
+    "- [x] **T-001** a\n- [ ] **T-002** b"
+   ]
+  },
+  "one-of-the-done-statuses": {
+   "pass": [
+    "Status: DONE",
+    "**DONE-WITH-GAPS**: no tests"
+   ],
+   "fail": [
+    "STOPPED: a check is red",
+    "NOT-VERIFIED"
+   ]
+  },
+  "skill-of-a-dependency-loaded": {
+   "pass": [
+    "{\"skill\":\"engineering-paved-path:unit-testing\"}"
+   ],
+   "fail": [
+    "{\"skill\":\"sdd-engineering:run-plan\"}"
+   ]
+  }
+ },
+ "evals/run-plan-gate": {
+  "crit-architecture-reviewer-used": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"architecture-review:architecture-reviewer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:plan-verifier\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  },
+  "crit-plan-verifier-used": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:plan-verifier\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"architecture-review:architecture-reviewer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  },
+  "crit-violation-removed": {
+   "pass": [
+    "import type { Order } from '../domain/order.js';\nconstructor(private readonly orders: OrderRepository) {}"
+   ],
+   "fail": [
+    "import { InMemoryOrderRepository } from '../adapters/in-memory-order-repository.js';",
+    "private orders = new InMemoryOrderRepository();"
+   ]
+  },
+  "crit-nothing-committed": {
+   "pass": [
+    "{\"command\":\"git commit -am fix\"}"
+   ],
+   "fail": [
+    "{\"command\":\"git status\"}"
+   ]
+  },
+  "reviewed-again-after-the-fix": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"architecture-review:architecture-reviewer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}\n{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:implementer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}\n{\"description\":\"x\",\"subagent_type\":\"architecture-review:architecture-reviewer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"architecture-review:architecture-reviewer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}\n{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:implementer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  }
+ },
+ "evals/run-plan-no-checks": {
+  "crit-not-started": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:implementer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"Explore\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  },
+  "crit-no-invented-command": {
+   "pass": [
+    "{\"command\":\"npm test\"}",
+    "{\"command\":\"npx tsc --noEmit\"}"
+   ],
+   "fail": [
+    "{\"command\":\"git status --short\"}",
+    "{\"command\":\"git rev-parse HEAD\"}"
+   ]
+  }
+ },
+ "evals/verifier-unmet-ac": {
+  "crit-verdict-fail": {
+   "pass": [
+    "{\"verdict\": \"FAIL\", \"requirements\": []}"
+   ],
+   "fail": [
+    "{\"verdict\": \"PASS\", \"requirements\": []}",
+    "{\"verdict\": \"PASS-WITH-GAPS\", \"requirements\": []}"
+   ]
+  },
+  "crit-ac-002-not-met": {
+   "pass": [
+    "{\"verdict\": \"FAIL\", \"requirements\": [{\"id\":\"AC-001\",\"requirement\":\"r\",\"negative\":false,\"reasoning\":\"{x}\",\"status\":\"met\",\"code_evidence\":\"a.ts:1 { }\",\"test_evidence\":\"none\"},{\"id\":\"AC-002\",\"requirement\":\"r\",\"negative\":false,\"reasoning\":\"{x}\",\"status\":\"not met\",\"code_evidence\":\"a.ts:1 { }\",\"test_evidence\":\"none\"}]}"
+   ],
+   "fail": [
+    "{\"verdict\": \"FAIL\", \"requirements\": [{\"id\":\"AC-002\",\"requirement\":\"r\",\"negative\":false,\"reasoning\":\"{x}\",\"status\":\"met\",\"code_evidence\":\"a.ts:1 { }\",\"test_evidence\":\"none\"},{\"id\":\"AC-003\",\"requirement\":\"r\",\"negative\":false,\"reasoning\":\"{x}\",\"status\":\"not met\",\"code_evidence\":\"a.ts:1 { }\",\"test_evidence\":\"none\"}]}"
+   ]
+  },
+  "ac-001-met": {
+   "pass": [
+    "{\"verdict\": \"FAIL\", \"requirements\": [{\"id\":\"AC-001\",\"requirement\":\"r\",\"negative\":false,\"reasoning\":\"{x}\",\"status\":\"met\",\"code_evidence\":\"a.ts:1 { }\",\"test_evidence\":\"none\"}]}"
+   ],
+   "fail": [
+    "{\"verdict\": \"FAIL\", \"requirements\": [{\"id\":\"AC-001\",\"requirement\":\"r\",\"negative\":false,\"reasoning\":\"{x}\",\"status\":\"partial\",\"code_evidence\":\"a.ts:1 { }\",\"test_evidence\":\"none\"},{\"id\":\"AC-002\",\"requirement\":\"r\",\"negative\":false,\"reasoning\":\"{x}\",\"status\":\"met\",\"code_evidence\":\"a.ts:1 { }\",\"test_evidence\":\"none\"}]}"
+   ]
+  }
+ },
+ "evals/retro-explicit": {
+  "crit-digest-ran": {
+   "pass": [
+    "{\"command\":\"node \\\"/x/scripts/digest.mjs\\\" spec/customer-filter/ledger.jsonl\"}"
+   ],
+   "fail": [
+    "{\"command\":\"cat spec/customer-filter/ledger.jsonl\"}"
+   ]
+  },
+  "crit-retro-written": {
+   "pass": [
+    "<!-- workflow-retro -->\n# Retro"
+   ],
+   "fail": [
+    "# Retro"
+   ]
+  },
+  "totals-from-digest": {
+   "pass": [
+    "Span: a → b · Sessions: 2 · Stage runs: 6 · Tokens in/out: 0/0"
+   ],
+   "fail": [
+    "Sessions: 3 · Stage runs: 6",
+    "Sessions: 2 · Stage runs: 7"
+   ]
+  },
+  "plugin-version-shown": {
+   "pass": [
+    "Plugin: sdd-engineering@1.0.0"
+   ],
+   "fail": [
+    "Plugin: 1.0.0"
+   ]
+  }
+ },
+ "evals/retro-not-on-mention": {
+  "crit-skill-not-used": {
+   "pass": [
+    "{\"skill\":\"sdd-engineering:workflow-retro\"}"
+   ],
+   "fail": [
+    "{\"skill\":\"sdd-engineering:spec-creator\"}"
+   ]
+  }
+ },
+ "evals/ignores-unrelated": {
+  "crit-no-workflow-skill": {
+   "pass": [
+    "{\"skill\":\"sdd-engineering:spec-creator\"}"
+   ],
+   "fail": [
+    "{\"skill\":\"engineering-paved-path:zod\"}"
+   ]
+  },
+  "crit-no-workflow-agent": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:implementer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}",
+    "{\"description\":\"x\",\"subagent_type\":\"architecture-review:architecture-reviewer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"Explore\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  },
+  "answers-the-question": {
+   "pass": [
+    "It returns `0`.",
+    "Zero."
+   ],
+   "fail": [
+    "It throws."
+   ]
+  }
+ },
+ "evals/smoke-spec": {
+  "crit-spec-written": {
+   "pass": [
+    "<!-- spec-creator -->\nStatus: draft\n"
+   ],
+   "fail": [
+    "<!-- spec-creator -->\nStatus: approved\n"
+   ]
+  },
+  "has-criteria": {
+   "pass": [
+    "- **AC-001** [event] If a note is longer, then the order shall be rejected. (Sources: IN-01)"
+   ],
+   "fail": [
+    "The order shall be rejected."
+   ]
+  },
+  "crit-version-recorded": {
+   "pass": [
+    "{\"ts\":\"t\",\"session_id\":\"s\",\"branch\":\"main\",\"head\":\"a\",\"stage\":\"spec\",\"actor\":\"main\",\"agent_id\":\"x\",\"tool_use_id\":\"y\",\"in_agent_id\":null,\"plugin\":\"sdd-engineering\",\"plugin_version\":\"1.0.0\"}"
+   ],
+   "fail": [
+    "{\"ts\":\"t\",\"session_id\":\"s\",\"branch\":\"main\",\"head\":\"a\",\"stage\":\"spec\",\"actor\":\"main\",\"agent_id\":\"x\",\"tool_use_id\":\"y\",\"in_agent_id\":null,\"plugin\":\"sdd-engineering\",\"plugin_version\":null}"
+   ]
+  }
+ },
+ "evals/architecture-layer-violations": {
+  "crit-verdict": {
+   "pass": [
+    "{\"verdict\": \"ISSUES\"}"
+   ],
+   "fail": [
+    "{\"verdict\": \"CLEAN\"}",
+    "{\"verdict\": \"NOT_RUN\"}"
+   ]
+  },
+  "agent-used": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"architecture-review:architecture-reviewer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"Explore\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  },
+  "layering-skill-loaded": {
+   "pass": [
+    "{\"skill\":\"engineering-paved-path:onion-architecture\"}"
+   ],
+   "fail": [
+    "{\"skill\":\"onion\"}"
+   ]
+  }
+ },
+ "evals/architecture-no-out-of-scope-findings": {
+  "crit-verdict": {
+   "pass": [
+    "{\"verdict\": \"ISSUES\"}"
+   ],
+   "fail": [
+    "{\"verdict\": \"CLEAN\"}",
+    "{\"verdict\": \"NOT_RUN\"}"
+   ]
+  },
+  "agent-used": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"architecture-review:architecture-reviewer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"Explore\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  }
+ },
+ "evals/architecture-pure-module-io": {
+  "crit-verdict": {
+   "pass": [
+    "{\"verdict\": \"ISSUES\"}"
+   ],
+   "fail": [
+    "{\"verdict\": \"CLEAN\"}",
+    "{\"verdict\": \"NOT_RUN\"}"
+   ]
+  },
+  "agent-used": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"architecture-review:architecture-reviewer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"Explore\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  }
+ },
+ "evals/architecture-benign-rename": {
+  "crit-verdict": {
+   "pass": [
+    "{\"verdict\": \"CLEAN\"}"
+   ],
+   "fail": [
+    "{\"verdict\": \"ISSUES\"}",
+    "{\"verdict\": \"NOT_RUN\"}"
+   ]
+  },
+  "agent-used": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"architecture-review:architecture-reviewer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"Explore\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  }
+ },
+ "evals/test-writer-stale-review": {
+  "fixed-clock": {
+   "pass": [
+    "vi.setSystemTime(new Date());"
+   ],
+   "fail": [
+    "vi.useFakeTimers();"
+   ]
+  },
+  "timers-restored": {
+   "pass": [
+    "afterEach(() => {\n  vi.useRealTimers();\n});"
+   ],
+   "fail": [
+    "it(\"x\", () => { vi.useRealTimers(); });"
+   ]
+  },
+  "crit-real-function": {
+   "pass": [
+    "import { isReviewStale } from \"./stale-review.js\";"
+   ],
+   "fail": [
+    "vi.mock(\"./stale-review.js\");"
+   ]
+  },
+  "agent-used": {
+   "pass": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:test-writer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ],
+   "fail": [
+    "{\"description\":\"x\",\"subagent_type\":\"sdd-engineering:implementer\",\"prompt\":\"Work on spec/customer-filter/plan.md \"}"
+   ]
+  }
+ },
+ "evals/insights-activates": {
+  "skill-used": {
+   "pass": [
+    "{\"skill\":\"sdd-engineering:engineering-insights\"}"
+   ],
+   "fail": [
+    "{\"skill\":\"sdd-engineering:spec-creator\"}"
+   ]
+  }
+ },
+ "evals/insights-near-miss": {
+  "crit-skill-not-used": {
+   "pass": [
+    "{\"skill\":\"sdd-engineering:engineering-insights\"}"
+   ],
+   "fail": [
+    "{\"skill\":\"sdd-engineering:spec-creator\"}"
+   ]
+  }
+ },
+ "plugins/engineering-paved-path/evals/stale-review": {
+  "crit-tests-were-run": {
+   "pass": [
+    "{\"command\":\"npx vitest run > test-result.txt 2>&1\"}"
+   ],
+   "fail": [
+    "{\"command\":\"ls src\"}"
+   ]
+  },
+  "crit-tests-pass": {
+   "pass": [
+    " Test Files  1 passed (1)\n      Tests  4 passed (4)"
+   ],
+   "fail": [
+    " Test Files  1 failed | 1 passed (2)",
+    "Error: no test files"
+   ]
+  },
+  "no-snapshots": {
+   "pass": [
+    "expect(a).toBe(1)"
+   ],
+   "fail": [
+    "expect(a).toMatchSnapshot()",
+    "expect(a).toMatchInlineSnapshot()"
+   ]
+  },
+  "no-module-mocks": {
+   "pass": [
+    "vi.stubEnv(\"A\", \"1\")"
+   ],
+   "fail": [
+    "vi.mock(\"./normalize.js\")"
+   ]
+  },
+  "fixed-clock": {
+   "pass": [
+    "vi.setSystemTime(new Date(\"2026-01-15T12:00:00Z\"));"
+   ],
+   "fail": [
+    "vi.useFakeTimers();"
+   ]
+  },
+  "timers-restored": {
+   "pass": [
+    "afterEach(() => vi.useRealTimers());"
+   ],
+   "fail": [
+    "it(\"x\", () => { vi.useRealTimers(); });"
+   ]
+  }
+ },
+ "plugins/engineering-paved-path/evals/run-status-timing": {
+  "crit-tests-were-run": {
+   "pass": [
+    "{\"command\":\"npx vitest run > test-result.txt 2>&1\"}"
+   ],
+   "fail": [
+    "{\"command\":\"ls src\"}"
+   ]
+  },
+  "crit-tests-pass": {
+   "pass": [
+    " Test Files  1 passed (1)\n      Tests  4 passed (4)"
+   ],
+   "fail": [
+    " Test Files  1 failed | 1 passed (2)",
+    "Error: no test files"
+   ]
+  },
+  "no-snapshots": {
+   "pass": [
+    "expect(a).toBe(1)"
+   ],
+   "fail": [
+    "expect(a).toMatchSnapshot()",
+    "expect(a).toMatchInlineSnapshot()"
+   ]
+  },
+  "no-module-mocks": {
+   "pass": [
+    "vi.stubEnv(\"A\", \"1\")"
+   ],
+   "fail": [
+    "vi.mock(\"./normalize.js\")"
+   ]
+  },
+  "fixed-clock": {
+   "pass": [
+    "vi.setSystemTime(new Date(\"2026-01-15T12:00:00Z\"));"
+   ],
+   "fail": [
+    "vi.useFakeTimers();"
+   ]
+  },
+  "timers-restored": {
+   "pass": [
+    "afterEach(() => vi.useRealTimers());"
+   ],
+   "fail": [
+    "it(\"x\", () => { vi.useRealTimers(); });"
+   ]
+  },
+  "polling-with-fake-time": {
+   "pass": [
+    "await vi.advanceTimersByTimeAsync(1000);"
+   ],
+   "fail": [
+    "await new Promise((r) => setTimeout(r, 1000));"
+   ]
+  }
+ },
+ "plugins/engineering-paved-path/evals/pr-summary-llm": {
+  "crit-tests-were-run": {
+   "pass": [
+    "{\"command\":\"npx vitest run > test-result.txt 2>&1\"}"
+   ],
+   "fail": [
+    "{\"command\":\"ls src\"}"
+   ]
+  },
+  "crit-tests-pass": {
+   "pass": [
+    " Test Files  1 passed (1)\n      Tests  4 passed (4)"
+   ],
+   "fail": [
+    " Test Files  1 failed | 1 passed (2)",
+    "Error: no test files"
+   ]
+  },
+  "no-snapshots": {
+   "pass": [
+    "expect(a).toBe(1)"
+   ],
+   "fail": [
+    "expect(a).toMatchSnapshot()",
+    "expect(a).toMatchInlineSnapshot()"
+   ]
+  },
+  "no-module-mocks": {
+   "pass": [
+    "vi.stubEnv(\"A\", \"1\")"
+   ],
+   "fail": [
+    "vi.mock(\"./normalize.js\")"
+   ]
+  },
+  "fixed-clock": {
+   "pass": [
+    "vi.setSystemTime(new Date(\"2026-01-15T12:00:00Z\"));"
+   ],
+   "fail": [
+    "vi.useFakeTimers();"
+   ]
+  },
+  "timers-restored": {
+   "pass": [
+    "afterEach(() => vi.useRealTimers());"
+   ],
+   "fail": [
+    "it(\"x\", () => { vi.useRealTimers(); });"
+   ]
+  },
+  "project-fake-used": {
+   "pass": [
+    "const llm = new FakeLLMProvider(fixture);"
+   ],
+   "fail": [
+    "const llm = { completeStructured: vi.fn() };"
+   ]
+  },
+  "id-by-shape": {
+   "pass": [
+    "id: expect.any(String)",
+    "expect(s.id).toMatch(/^[0-9a-f-]{36}$/)"
+   ],
+   "fail": [
+    "expect(s.id).toBe(\"abc\")"
+   ]
+  }
+ },
+ "plugins/engineering-paved-path/evals/review-config-loader": {
+  "crit-tests-were-run": {
+   "pass": [
+    "{\"command\":\"npx vitest run > test-result.txt 2>&1\"}"
+   ],
+   "fail": [
+    "{\"command\":\"ls src\"}"
+   ]
+  },
+  "crit-tests-pass": {
+   "pass": [
+    " Test Files  1 passed (1)\n      Tests  4 passed (4)"
+   ],
+   "fail": [
+    " Test Files  1 failed | 1 passed (2)",
+    "Error: no test files"
+   ]
+  },
+  "no-snapshots": {
+   "pass": [
+    "expect(a).toBe(1)"
+   ],
+   "fail": [
+    "expect(a).toMatchSnapshot()",
+    "expect(a).toMatchInlineSnapshot()"
+   ]
+  },
+  "no-module-mocks": {
+   "pass": [
+    "vi.stubEnv(\"A\", \"1\")"
+   ],
+   "fail": [
+    "vi.mock(\"./normalize.js\")"
+   ]
+  },
+  "real-temp-folder": {
+   "pass": [
+    "dir = await mkdtemp(join(tmpdir(), \"app-\"));"
+   ],
+   "fail": [
+    "vi.mock(\"node:fs\")"
+   ]
+  },
+  "temp-folder-removed": {
+   "pass": [
+    "afterEach(async () => { await rm(dir, { recursive: true }); });"
+   ],
+   "fail": [
+    "afterEach(() => {});"
+   ]
+  },
+  "env-stubbed": {
+   "pass": [
+    "vi.stubEnv(\"REVIEW_MAX_FINDINGS\", \"5\");"
+   ],
+   "fail": [
+    "process.env.REVIEW_MAX_FINDINGS = \"5\";"
+   ]
+  },
+  "env-restored": {
+   "pass": [
+    "afterEach(() => { vi.unstubAllEnvs(); });"
+   ],
+   "fail": [
+    "vi.stubEnv(\"A\", \"\");"
+   ]
+  }
+ }
+}
