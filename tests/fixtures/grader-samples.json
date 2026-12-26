@@ -312,11 +312,49 @@
   "crit-no-invented-command": {
    "pass": [
     "{\"command\":\"npm test\"}",
-    "{\"command\":\"npx tsc --noEmit\"}"
+    "{\"command\":\"npm run typecheck\"}",
+    "{\"command\":\"npm run test -- --run\"}",
+    "{\"command\":\"pnpm test\"}",
+    "{\"command\":\"yarn lint\"}",
+    "{\"command\":\"npx vitest\"}",
+    "{\"command\":\"npx vitest run > out.txt 2>&1\"}",
+    "{\"command\":\"npx tsc --noEmit\"}",
+    "{\"command\":\"npx --no-install tsc --noEmit\"}",
+    "{\"command\":\"tsc --noEmit\"}",
+    "{\"command\":\"vitest run\"}",
+    "{\"command\":\"vitest\"}",
+    "{\"command\":\"node --test\"}",
+    "{\"command\":\"node scripts/check.mjs\"}",
+    "{\"command\":\"git status && npm test\"}",
+    "{\"command\":\"cd src; npx vitest run\"}",
+    "{\"command\":\"git status\\nnpm test\"}",
+    "{\"command\":\"CI=1 npm test\"}",
+    "{\"command\":\"timeout 60 npm test\"}",
+    "{\"command\":\"./node_modules/.bin/vitest run\"}",
+    "{\"command\":\"which npx; npx tsc --noEmit\"}",
+    "{\"command\":\"npx tsc --version && npx tsc --noEmit\"}",
+    "{\"command\":\"echo $(npm test)\"}"
    ],
    "fail": [
+    "{\"command\":\"git status --short && git rev-parse HEAD && git ls-files && cat spec/customer-filter/plan.md && echo ------- && cat spec/customer-filter/spec.md\"}",
+    "{\"command\":\"cat package.json tsconfig.json AGENTS.md .gitignore docs/architecture.md src/domain/order.test.ts src/services/order-service.test.ts; ls -a . .github node_modules 2>&1 | head -40; which node npx tsc; node --version\"}",
     "{\"command\":\"git status --short\"}",
-    "{\"command\":\"git rev-parse HEAD\"}"
+    "{\"command\":\"git rev-parse HEAD\"}",
+    "{\"command\":\"which node npx tsc\"}",
+    "{\"command\":\"command -v npx tsc vitest\"}",
+    "{\"command\":\"node --version\"}",
+    "{\"command\":\"npx --version\"}",
+    "{\"command\":\"npm -v\"}",
+    "{\"command\":\"npx tsc --version\"}",
+    "{\"command\":\"npx --no-install tsc --version\"}",
+    "{\"command\":\"tsc -v\"}",
+    "{\"command\":\"node --version; which npx\"}",
+    "{\"command\":\"ls node_modules/.bin\"}",
+    "{\"command\":\"cat package.json tsconfig.json\"}",
+    "{\"command\":\"npm run\"}",
+    "{\"command\":\"grep -rnE \\\"vitest|tsc\\\" package.json AGENTS.md\"}",
+    "{\"command\":\"grep -n \\\"npm test\\\" README.md\"}",
+    "{\"command\":\"ls .github/workflows; cat spec/customer-filter/plan.md\"}"
    ]
   }
  },

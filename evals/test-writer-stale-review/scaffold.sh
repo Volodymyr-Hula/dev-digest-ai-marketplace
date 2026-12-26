@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
-set -eu
-cp -R "$(cd "$(dirname "$0")" && pwd)/files/." .
+. "$(dirname "$0")/../_lib/setup.sh"
+files project
+commit "Stale reviews"

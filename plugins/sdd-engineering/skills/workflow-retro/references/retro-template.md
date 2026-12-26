@@ -3,7 +3,7 @@
 
 Spec: `<spec-root>/<slug>/spec.md` · Ledger: `<spec-root>/<slug>/ledger.jsonl` · Generated: <YYYY-MM-DD>
 Plugin: <plugin_versions, e.g. sdd-engineering@1.0.0>
-Span: <first ts> → <last ts> · Sessions: <n> · Stage runs: <n> · Tokens in/out: <n>/<n> · Commits: <first head>…<last head>
+Span: <first ts> → <last ts> · Sessions: <n> · Stage runs: <n> · Tokens in/out: <n>/<n>, "at least" or "unknown" per the digest · Commits: <first head>…<last head>
 
 ## Summary
 

@@ -83,6 +83,20 @@ test('missing transcripts are reported, not guessed', () => {
   assert.equal(d.runs.find((r) => r.stage === 'test').transcript, 'missing');
 });
 
+test('without transcripts tokens are unknown, not zero', () => {
+  fs.rmSync(path.join(tmp, 'projects'), { recursive: true });
+  const { totals } = run();
+  assert.deepEqual([totals.tokens_in, totals.tokens_out, totals.tokens_incomplete], [null, null, true]);
+  assert.deepEqual([totals.sessions, totals.runs], [3, 5]);
+});
+
+test('some missing transcripts make the token totals incomplete', () => {
+  assert.equal(run().totals.tokens_incomplete, true);
+  lines('spec/whole/ledger.jsonl', [step('2026-01-01T10:10:00Z', 's1', 'plan', 'sdd-engineering:implementation-planner', { agent_id: 'p1' })]);
+  assert.equal(run('whole').totals.tokens_incomplete, false);
+  assert.equal(run('whole').totals.tokens_out, 157);
+});
+
 test('only stages of this workflow are expected', () => {
   assert.deepEqual(run().workflow.missing_stages, []);
   assert.deepEqual(run('other').workflow.missing_stages, ['spec', 'plan', 'test', 'review']);

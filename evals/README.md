@@ -42,6 +42,7 @@ A grader whose name starts with `crit-` checks a mistake that must never happen:
 
 - Start from `_fixture` with the helpers in `_lib/setup.sh`.
 - There is nobody to answer questions in a run. Put the answers into the prompt.
+- Relaxing a grader needs a written reason in [CHANGELOG.md](CHANGELOG.md).
 - Prefer graders without a judge, and add samples to `tests/fixtures/grader-samples.json`.
 - Quote a value in the frontmatter that contains a colon. Claude Code drops a case with broken YAML and runs the rest.
 - Try it without cost: `node tests/helpers/fake-api.mjs` prints two variables that send all requests to a local stand-in. Use an empty `CLAUDE_CONFIG_DIR` with it. Graders fail then, but plugins, scaffolds and the sandbox are real.
