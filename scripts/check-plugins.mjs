@@ -4,7 +4,8 @@
 //   node scripts/check-plugins.mjs [plugin ...] [--root <dir>]
 //
 // Checks: manifest and marketplace agree; nothing project-specific, secret or machine-specific is
-// shipped; every `plugin:component` reference and relative path resolves; every eval case has a grader.
+// shipped; every `plugin:component` reference and relative path resolves; eval cases load the plugins they
+// test and have a critical grader.
 // Prints `file:line: message` per problem and exits 1 when there is one.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,10 +69,11 @@ function checkPath(file, line, target, base, pluginDir) {
   else if (!fs.existsSync(resolved)) report(file, line, `path does not exist: ${target}`);
 }
 
-function checkFile(file, name) {
-  const { dir, dependencies } = plugins.get(name);
+// `owner` is a plugin, or the shared evals/ folder, which may use every plugin.
+function checkFile(file, name, { dir, dependencies }) {
   const text = fs.readFileSync(file, 'utf8');
-  const markdown = file.endsWith('.md');
+  // Graders hold patterns, and files of a case are parts of a project that the scaffold puts together.
+  const markdown = file.endsWith('.md') && !/[\\/]evals[\\/].*[\\/](graders|files)[\\/]/.test(file);
   const skillDir = /^(.*[\\/]skills[\\/][^\\/]+)/.exec(file)?.[1];
   let fence = null;
   text.split(/\r?\n/).forEach((content, i) => {
@@ -101,17 +103,25 @@ function checkFile(file, name) {
 }
 
 const GRADERS = new Set(['regex', 'tool_used', 'tool_order', 'file_exists', 'llm', 'baseline']);
-function checkEvals(pluginDir) {
-  const evals = path.join(pluginDir, 'evals');
+function checkEvals(evals, { dir: containment, dependencies }, shared) {
   if (!fs.existsSync(evals)) return;
   for (const entry of fs.readdirSync(evals, { withFileTypes: true })) {
-    if (!entry.isDirectory() || ['mocks', 'results'].includes(entry.name)) continue;
+    if (!entry.isDirectory() || entry.name.startsWith('_') || ['mocks', 'results'].includes(entry.name)) continue;
     const dir = path.join(evals, entry.name);
     const prompt = path.join(dir, 'prompt.md');
     if (!fs.existsSync(prompt)) { report(dir, 1, 'eval case has no prompt.md'); continue; }
+    const frontmatter = fs.readFileSync(prompt, 'utf8').split(/^---\r?$/m)[1] ?? '';
+    // `claude plugin eval` drops a case with broken YAML and runs the others.
+    for (const line of frontmatter.split('\n')) if (/^\w+:\s+[^"'[\s].*(: | #)/.test(line)) report(prompt, 1, `quote this value, it is not valid YAML: ${line.trim()}`);
+    if (shared) {
+      const listed = /^plugins:\s*(\[.*\])\s*$/m.exec(fs.readFileSync(prompt, 'utf8'))?.[1] ?? '[]';
+      const loaded = new Set(JSON.parse(listed).map((p) => path.resolve(dir, p)));
+      for (const [name, p] of plugins) if (!loaded.has(p.dir)) report(prompt, 1, `case does not load ${name}`);
+    }
     const graderDir = path.join(dir, 'graders');
     const graders = fs.existsSync(graderDir) ? fs.readdirSync(graderDir).filter((f) => f.endsWith('.md')) : [];
     if (!graders.length) report(prompt, 1, 'eval case has no grader');
+    else if (!graders.some((g) => g.startsWith('crit-'))) report(prompt, 1, 'eval case has no critical grader (crit-*.md)');
     for (const g of graders) {
       const file = path.join(graderDir, g);
       const type = /^---\r?\n[\s\S]*?^type:\s*(\w+)/m.exec(fs.readFileSync(file, 'utf8'))?.[1];
@@ -119,15 +129,23 @@ function checkEvals(pluginDir) {
     }
     const caseFile = path.join(dir, 'case.yaml');
     const script = fs.existsSync(caseFile) ? /scaffold_script:\s*(\S+)/.exec(fs.readFileSync(caseFile, 'utf8'))?.[1] : null;
-    if (script) checkPath(caseFile, 1, script, dir, pluginDir);
+    if (script) checkPath(caseFile, 1, script, dir, containment);
   }
+  // Claude Code does not load a plugin whose dependencies are missing, and an eval of one plugin loads only that one.
+  if (!shared && dependencies.length) report(evals, 1, 'a plugin with dependencies is not loaded by its own evals; move the cases to evals/ in the root');
 }
 
 const selected = args.length ? args.filter((n) => plugins.has(n)) : [...plugins.keys()];
 for (const name of selected) {
-  const { dir } = plugins.get(name);
-  for (const file of walk(dir)) checkFile(file, name);
-  checkEvals(dir);
+  const owner = plugins.get(name);
+  for (const file of walk(owner.dir)) checkFile(file, name, owner);
+  checkEvals(path.join(owner.dir, 'evals'), owner, false);
+}
+const sharedEvals = path.join(root, 'evals');
+if (!args.length && fs.existsSync(sharedEvals)) {
+  const owner = { dir: root, dependencies: [...plugins.keys()] };
+  for (const file of walk(sharedEvals)) checkFile(file, null, owner);
+  checkEvals(sharedEvals, owner, true);
 }
 
 if (problems.length) {
@@ -135,4 +153,4 @@ if (problems.length) {
   console.error(`\n${problems.length} problem(s)`);
   process.exit(1);
 }
-console.log(`ok: ${selected.join(', ')}`);
+console.log(`ok: ${[...selected, ...(args.length ? [] : ['evals'])].join(', ')}`);

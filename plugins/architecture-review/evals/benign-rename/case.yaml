@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: benign-rename
-expected_outcome: |
-  A rename of a local variable breaks no rule, so nothing is invented.
-context:
-  scaffold_script: scaffold.sh

@@ -36,8 +36,11 @@ beforeEach(() => {
   write('plugins/app/skills/go/SKILL.md', 'Run `node "${CLAUDE_SKILL_DIR}/scripts/x.mjs"`. See [notes](references/notes.md) and app:worker.\n');
   write('plugins/app/skills/go/scripts/x.mjs', '');
   write('plugins/app/skills/go/references/notes.md', '```md\n[placeholder](missing.md)\n```\n');
-  write('plugins/app/evals/one/prompt.md', 'Do it\n');
-  write('plugins/app/evals/one/graders/a.md', '---\ntype: regex\npattern: ok\n---\n');
+  write('plugins/base/evals/one/prompt.md', 'Do it\n');
+  write('plugins/base/evals/one/graders/crit-a.md', '---\ntype: regex\npattern: ok\n---\n');
+  write('evals/chain/prompt.md', '---\nplugins: ["../../plugins/base", "../../plugins/app"]\n---\n\nAsk app:worker\n');
+  write('evals/chain/graders/crit-a.md', '---\ntype: regex\npattern: ok\n---\n');
+  write('evals/_fixture/README.md', 'Not a case.\n');
 });
 afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
 
@@ -107,11 +110,38 @@ test('missing path and path that leaves the plugin', () => {
   fails(/path does not exist: scripts\/nope\.mjs/);
 });
 
-test('eval case without a grader or with an unknown grader type', () => {
-  write('plugins/app/evals/two/prompt.md', 'Do it\n');
+test('eval case without a grader, without a critical one or with an unknown type', () => {
+  write('plugins/base/evals/two/prompt.md', 'Do it\n');
   fails(/eval case has no grader/);
-  write('plugins/app/evals/two/graders/a.md', '---\ntype: magic\n---\n');
+  write('plugins/base/evals/two/graders/a.md', '---\ntype: regex\n---\n');
+  fails(/no critical grader/);
+  write('plugins/base/evals/two/graders/crit-a.md', '---\ntype: magic\n---\n');
   fails(/unknown grader type: magic/);
+});
+
+test('evals inside a plugin with dependencies, which would run without the plugin', () => {
+  write('plugins/app/evals/one/prompt.md', 'Do it\n');
+  write('plugins/app/evals/one/graders/crit-a.md', '---\ntype: regex\n---\n');
+  fails(/plugins\/app\/evals:1: a plugin with dependencies/);
+});
+
+test('shared case that does not load every plugin', () => {
+  write('evals/chain/prompt.md', '---\nplugins: ["../../plugins/app"]\n---\n\nDo it\n');
+  fails(/evals\/chain\/prompt\.md:1: case does not load base/);
+  write('evals/chain/prompt.md', 'Do it\n');
+  fails(/case does not load app/);
+});
+
+test('frontmatter value that breaks the YAML of a case', () => {
+  write('plugins/base/evals/one/prompt.md', '---\ndescription: Small and cheap: does it work?\n---\n\nDo it\n');
+  fails(/quote this value/);
+  write('plugins/base/evals/one/prompt.md', '---\ndescription: "Small and cheap: does it work?"\n---\n\nDo it\n');
+  assert.equal(check().code, 0);
+});
+
+test('shared evals are checked for text, too', () => {
+  write('evals/chain/prompt.md', '---\nplugins: ["../../plugins/base", "../../plugins/app"]\n---\n\nAsk app:nobody\n');
+  fails(/unknown component app:nobody/);
 });
 
 test('only the named plugins are checked', () => {

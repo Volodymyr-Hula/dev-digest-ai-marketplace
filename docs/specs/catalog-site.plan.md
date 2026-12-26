@@ -99,7 +99,7 @@ Spec: [catalog-site.md](catalog-site.md), статус `approved`
   - Covers: AC-01–AC-12, AC-14, AC-16
   - Check: усі команди повертають 0, `git status` чистий після збірки
 
-- [ ] **T-12** PR і Pages. **Лише після дозволу користувача на push**
+- [x] **T-12** PR і Pages. **Лише після дозволу користувача на push**
   - Зміст: користувач вмикає Pages; PR; зелений `validate`; користувач налаштовує ruleset; merge; перевірка сайту за адресою Pages
   - Covers: AC-13, AC-15
   - Check: сайт показує commit з `main`, routes і копіювання працюють

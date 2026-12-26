@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: architecture-pure-module-io
+expected_outcome: |
+  Reports file system access in the module that must stay pure.
+context:
+  scaffold_script: scaffold.sh

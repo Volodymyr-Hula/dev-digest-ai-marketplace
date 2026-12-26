@@ -1,6 +1,7 @@
 node_modules/
 plugins/*/evals/results/
 .claude/settings.local.json
+evals/results/
 # built by scripts/build-index.mjs and Vite
 site/public/index.json
 site/public/releases.json

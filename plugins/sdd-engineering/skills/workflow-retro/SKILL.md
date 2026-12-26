@@ -29,7 +29,7 @@ Only `<spec-root>/<slug>/retro.md`. Everything else is read-only, including the 
 ## Steps
 
 1. **Locate.** The argument is a feature folder or a slug; for a slug, `Glob` `**/<slug>/ledger.jsonl`. Several hits → ask which one. None → stop: say no ledger exists and that the hook records only steps that name the spec or plan path. Read the spec's title line.
-2. **Digest.** Run `node "${CLAUDE_SKILL_DIR}/scripts/digest.mjs" <ledger>`. Keep its JSON as the only source of numbers; never estimate a metric the digest did not give.
+2. **Digest.** Run `node "${CLAUDE_SKILL_DIR}/scripts/digest.mjs" <ledger>`. Keep its JSON as the only source of numbers; never estimate a metric the digest did not give. `null` means unknown: write "unknown", not 0. With `tokens_incomplete: true` the token totals cover only the transcripts that still exist: write "at least <n>".
 3. **Excerpts.** For each `excerpts` entry with a `file` and `line`, `Read` that file with `offset: line`, `limit: 1` (a line can be long; it is one JSON event). Read nothing else from the transcripts. `excerpts_dropped > 0` → say so under Data gaps.
 4. **Analyse.** A finding needs a digest value or an excerpt as evidence. Look for:
    - `turn_limit: true`, or `status` / `verdict` `BLOCKED`, `PARTIAL`, `FAIL`, `ISSUES`, `DONE-WITH-RED`, `NOT_RUN`;

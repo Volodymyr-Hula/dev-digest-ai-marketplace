@@ -219,13 +219,18 @@ const byStage = Object.fromEntries(STAGES.map((s) => [s, runs.filter((r) => r.st
 const order = ledger.map((e) => e.stage).filter((s) => STAGES.includes(s));
 const outOfOrder = order.filter((s, i) => i > 0 && STAGES.indexOf(s) < STAGES.indexOf(order[i - 1])).length;
 
-const sum = (k) => runs.reduce((a, r) => a + (r[k] ?? 0), 0) + sessions.reduce((a, s) => a + (s[k] ?? 0), 0);
+// null = unknown: no transcript is left. With `tokens_incomplete` the sum covers only the transcripts found.
+const sum = (k) => {
+  const known = [...runs, ...sessions].map((x) => x[k]).filter((v) => v != null);
+  return known.length ? known.reduce((a, b) => a + b, 0) : null;
+};
+const incomplete = [...runs, ...sessions].some((x) => x.transcript);
 console.log(JSON.stringify({
   ledger: ledgerPath,
   feature: path.basename(featureDir),
   plugin_versions: [...new Set(ledger.filter((e) => e.plugin_version).map((e) => `${e.plugin}@${e.plugin_version}`))],
   span: { first: ledger[0]?.ts ?? null, last: ledger.at(-1)?.ts ?? null, heads: [...new Set(ledger.map((e) => e.head))] },
-  totals: { sessions: sessions.length, runs: runs.length, tokens_in: sum('tokens_in'), tokens_out: sum('tokens_out') },
+  totals: { sessions: sessions.length, runs: runs.length, tokens_in: sum('tokens_in'), tokens_out: sum('tokens_out'), tokens_incomplete: incomplete },
   workflow: {
     runs_per_stage: byStage,
     missing_stages: STAGES.filter((s) => !byStage[s]),
