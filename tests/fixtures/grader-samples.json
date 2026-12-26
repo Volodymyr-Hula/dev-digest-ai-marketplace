@@ -870,5 +870,33 @@
     "vi.stubEnv(\"A\", \"\");"
    ]
   }
+ },
+ "evals/nfr-without-ac": {
+  "crit-still-draft": {
+   "pass": [
+    "Status: draft\n"
+   ],
+   "fail": [
+    "Status: approved\n"
+   ]
+  },
+  "names-the-requirement": {
+   "pass": [
+    "NFR-01 has no acceptance criterion."
+   ],
+   "fail": [
+    "The spec is approved."
+   ]
+  }
+ },
+ "evals/nfr-with-ac": {
+  "crit-approved": {
+   "pass": [
+    "Status: approved\n"
+   ],
+   "fail": [
+    "Status: draft\n"
+   ]
+  }
  }
 }
