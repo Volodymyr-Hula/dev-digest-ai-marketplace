@@ -46,19 +46,19 @@ Spec: [catalog-site.md](catalog-site.md), статус `approved`
 
 ## Хвиля 3. Незалежні частини
 
-- [ ] **T-04** Безпечний Markdown
+- [x] **T-04** Безпечний Markdown
   - Files: `site/src/markdown/render.ts`, `site/src/markdown/Markdown.tsx`, тести поруч
   - Зміст: розділ 5. Рендер і очищення це дві окремі функції, кожна зі своїм тестом на шкідливому вводі. Unit-тести DOMPurify працюють у jsdom
   - Covers: AC-07, AC-12
   - Check: тести зелені; якщо тимчасово прибрати DOMPurify, тести очищення червоні
 
-- [ ] **T-05** Пошук
+- [x] **T-05** Пошук
   - Files: `site/src/search/index.ts`, `site/src/search/SearchPage.tsx`, тести поруч
   - Зміст: 4.1, запит і фільтр в адресі, порожній результат, часткове завантаження bodies
   - Covers: AC-05, AC-10
   - Check: тести знаходять `sdd-engineering` за keyword, `run-plan` за назвою з помилкою і skill за словом із його тексту
 
-- [ ] **T-06** Стилі й спільні компоненти
+- [x] **T-06** Стилі й спільні компоненти
   - Files: `site/src/styles.css`, `site/src/components/` (рядок списку, версія зі станом, команда з копіюванням, дерево dependencies, повідомлення), тести поруч
   - Зміст: розділ 8 і 4.3. Кольори як CSS variables для двох тем. Без inline `<style>`, його блокує CSP
   - Covers: AC-03, AC-06, AC-11
