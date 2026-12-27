@@ -36,7 +36,7 @@ test('plugin page shows everything about the plugin', async () => {
   expect(await screen.findByText('The readme of app.')).toBeTruthy();
   const aside = facts();
   expect(within(aside).getByText('/plugin install app@market')).toBeTruthy();
-  expect(within(aside).getByText('/plugin marketplace add someone/market')).toBeTruthy();
+  expect(within(aside).getByText('/plugin marketplace add https://github.com/someone/market.git')).toBeTruthy();
   expect(aside.textContent).toMatch(/Owner@team/);
   expect(aside.textContent).toMatch(/Claude Codeany version/);
   expect(aside.textContent).toMatch(/LicenseMIT/);
@@ -90,7 +90,7 @@ test('what’s new lists unreleased versions first, then releases by date', asyn
 
 test('getting started uses the real names', async () => {
   await open('#/getting-started');
-  expect(screen.getByText('/plugin marketplace add someone/market')).toBeTruthy();
+  expect(screen.getByText('/plugin marketplace add https://github.com/someone/market.git')).toBeTruthy();
   expect(screen.getByText('/plugin install app@market')).toBeTruthy();
 });
 

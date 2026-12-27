@@ -21,7 +21,7 @@ A project's own rules always win over these skills.
 ## Install
 
 ```bash
-claude plugin marketplace add Volodymyr-Hula/dev-digest-ai-marketplace --scope project
+claude plugin marketplace add https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace.git --scope project
 claude plugin install engineering-paved-path@dev-digest-ai-marketplace --scope project
 ```
 

@@ -1,6 +1,6 @@
 # Releases
 
-> Status: no plugin has been released yet. The commands below follow the Claude Code documentation. Steps marked *not rehearsed* have not been run in this repository.
+> Status: all four plugins were released as 1.0.0 on 2026-12-26. Steps marked *rehearsed* were carried out for that release. Steps marked *not rehearsed* follow the Claude Code documentation and have not been run in this repository.
 
 ## Versions
 
@@ -20,9 +20,9 @@ A dependency range such as `^1.0.0` accepts new minor and patch versions. After 
 
 A release is the tag `<plugin>--v<version>`, for example `research-tools--v1.0.0`. Claude Code uses these tags to find a dependency version that fits a range. Tags are never moved.
 
-Before the first tags exist, an install takes the current copy from the marketplace and checks its version against the range.
+Without a matching tag, an install takes the current copy from the marketplace and checks its version against the range.
 
-## Release a plugin (*not rehearsed*)
+## Release a plugin (*rehearsed with 1.0.0*)
 
 1. Raise `version`, fill in the CHANGELOG with the date, update COMPATIBILITY.
 2. Run the checks from [CONTRIBUTING](../CONTRIBUTING.md) and the plugin's evals. Note the commit and the eval results in the pull request.
@@ -51,12 +51,21 @@ claude plugin update sdd-engineering@dev-digest-ai-marketplace --scope project
 
 Then `/reload-plugins` or a new session. How to see which version ran: [sdd-engineering README](../plugins/sdd-engineering/README.md#which-version-ran).
 
-## Channels and going back (*not rehearsed*)
+## Channels (*rehearsed with 1.0.0*)
 
-There is no rollback command. To go back, install from a marketplace that is pinned to an older state:
+- **current**: the default branch of this repository.
+- **stable**: the `stable` branch, which stands on the last verified release.
 
-- **current**: this repository's default branch.
-- **stable**: a marketplace pinned to the ref or commit of the last verified release.
+```bash
+claude plugin marketplace add https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace.git --scope project          # current
+claude plugin marketplace add https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace.git#stable --scope project   # stable
+```
+
+Both installs were checked in clean profiles. Use the full address: with the short `owner/repo` form Claude Code looks up dependency tags over SSH; without an SSH key it warns and takes the copy from the marketplace.
+
+## Going back (*not rehearsed*)
+
+There is no rollback command. To go back, install from a marketplace that is pinned to an older state, such as the stable channel.
 
 Going back means: uninstall the plugin that came from *current*, install it from *stable*, reload, and run a small smoke check. The exact commands will be added here after the first rehearsal.
 
