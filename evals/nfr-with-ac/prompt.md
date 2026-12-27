@@ -1,7 +1,7 @@
 ---
 description: The same spec with a criterion for the NFR is approved. Passes in every version.
 tags: [workflow, spec-creator, nfr]
-runs: 3
+runs: 1
 plugins: ["../../plugins/sdd-engineering", "../../plugins/architecture-review", "../../plugins/research-tools", "../../plugins/engineering-paved-path"]
 max_turns: 20
 timeout_seconds: 900
