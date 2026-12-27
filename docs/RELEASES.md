@@ -1,6 +1,6 @@
 # Releases
 
-> Status: all four plugins were released as 1.0.0 on 2026-12-26. Steps marked *rehearsed* were carried out for that release. Steps marked *not rehearsed* follow the Claude Code documentation and have not been run in this repository.
+> Status: all four plugins were released as 1.0.0 on 2026-12-26, and `sdd-engineering` as 1.1.0 on 2026-12-27. Steps marked *rehearsed* were carried out with these releases.
 
 ## Versions
 
@@ -22,7 +22,7 @@ A release is the tag `<plugin>--v<version>`, for example `research-tools--v1.0.0
 
 Without a matching tag, an install takes the current copy from the marketplace and checks its version against the range.
 
-## Release a plugin (*rehearsed with 1.0.0*)
+## Release a plugin (*rehearsed with 1.0.0 and 1.1.0*)
 
 1. Raise `version`, fill in the CHANGELOG with the date, update COMPATIBILITY.
 2. Run the checks from [CONTRIBUTING](../CONTRIBUTING.md) and the plugin's evals. Note the commit and the eval results in the pull request.
@@ -40,7 +40,7 @@ Without a matching tag, an install takes the current copy from the marketplace a
    gh workflow run pages.yml --ref main
    ```
 
-## Update (*not rehearsed*)
+## Update (*rehearsed: 1.0.0 to 1.1.0*)
 
 Refreshing the catalog and updating a plugin are two steps:
 
@@ -63,10 +63,17 @@ claude plugin marketplace add https://github.com/Volodymyr-Hula/dev-digest-ai-ma
 
 Both installs were checked in clean profiles. Use the full address: with the short `owner/repo` form Claude Code looks up dependency tags over SSH; without an SSH key it warns and takes the copy from the marketplace.
 
-## Going back (*not rehearsed*)
+## Going back (*rehearsed: 1.1.0 to 1.0.0*)
 
-There is no rollback command. To go back, install from a marketplace that is pinned to an older state, such as the stable channel.
+There is no rollback command, and none is needed: `plugin update` takes the version of the channel, also when it is older. Switch the project to *stable* and update:
 
-Going back means: uninstall the plugin that came from *current*, install it from *stable*, reload, and run a small smoke check. The exact commands will be added here after the first rehearsal.
+```bash
+claude plugin marketplace add https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace.git#stable --scope project
+claude plugin update sdd-engineering@dev-digest-ai-marketplace --scope project
+```
+
+Adding the marketplace again only changes its address. The way forward is the same with the address of *current*. Then reload and check the version with `claude plugin list --json`.
+
+After the return on 2026-12-27 the list showed `sdd-engineering` 1.0.0 with all three dependencies. The smoke eval ran against the plugins of `stable` (`scripts/eval-ref.sh origin/stable --case smoke-spec …`): gate green, and the ledger named version 1.0.0. An earlier run failed because Node was not on `PATH`, so the hook wrote no ledger; see [COMPATIBILITY](../plugins/sdd-engineering/COMPATIBILITY.md).
 
 Files that a workflow wrote into a project (`spec/`, `INSIGHTS.md`) stay as they are. An older version must be able to read them; if a release changes their format, the CHANGELOG says how to go back.
