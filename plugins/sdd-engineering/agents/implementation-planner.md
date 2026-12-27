@@ -10,7 +10,7 @@ description: >-
 tools: Read, Grep, Glob, Write, Edit, Skill
 disallowedTools: Bash, NotebookEdit, Agent, WebSearch, WebFetch
 model: opus
-effort: medium
+effort: high
 maxTurns: 20
 color: blue
 ---
