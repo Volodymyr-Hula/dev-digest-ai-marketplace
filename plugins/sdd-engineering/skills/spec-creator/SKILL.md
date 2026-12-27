@@ -64,7 +64,9 @@ Repeat rounds until no answer would change an acceptance criterion. Record each 
 
 ### 5. Write
 
-Fill [references/template.md](references/template.md); every section present, `None` (with one line why) when empty. Acceptance criteria follow [references/ears.md](references/ears.md). The first line is `<!-- spec-creator -->`, `Status: draft`. Set `approved` only when the user explicitly approves this spec; `implemented` only when the user says so. Spec language: English, unless the project instructions name another.
+Fill [references/template.md](references/template.md); every section present, `None` (with one line why) when empty. Acceptance criteria follow [references/ears.md](references/ears.md). The first line is `<!-- spec-creator -->`, `Status: draft`. Spec language: English, unless the project instructions name another.
+
+Set `approved` only when the user explicitly approves this spec **and** every NFR passes self-check 4. Check that first even when the user only asks to approve an existing draft. If an NFR fails, keep `draft`, name it and propose an AC that would verify it, or dropping the NFR; the user decides. A spec that is already `approved` or `implemented` keeps its status. Set `implemented` only when the user says so.
 
 ### 6. Self-check
 
@@ -73,14 +75,15 @@ Re-read the file and confirm:
 1. Marker, header fields and every template section present; the path obeys Write scope.
 2. Every AC matches one EARS pattern, has exactly one `shall`, an observable response, no vague word, and cites a story and at least one input.
 3. Every user story has at least one AC; every edge case points to an AC or to an open question.
-4. Every design finding `D-NN` ended up in an AC, an edge case, a contract, a UX proposal or an open question.
-5. Every cross-module data flow is in Module contracts, with every copy of the contract named when the project keeps copies.
-6. Every untrusted input names its entry, its sink and the AC that handles it.
-7. No implementation plan: no task list, no file-by-file changes, no code beyond contract shapes.
-8. Nothing written outside Write scope.
+4. Every NFR names in `Verified by` at least one AC of this spec whose response shows that the NFR is met. An AC that does not exist or checks something else does not count. If a fitting AC exists and only the reference is missing, add the reference.
+5. Every design finding `D-NN` ended up in an AC, an edge case, a contract, a UX proposal or an open question.
+6. Every cross-module data flow is in Module contracts, with every copy of the contract named when the project keeps copies.
+7. Every untrusted input names its entry, its sink and the AC that handles it.
+8. No implementation plan: no task list, no file-by-file changes, no code beyond contract shapes.
+9. Nothing written outside Write scope.
 
 Fix failures, then reply.
 
 ### 7. Reply
 
-Short: spec path, Spec ID, status, counts (stories, ACs, edge cases, open questions, UX proposals by status), the open questions still blocking `approved`, and insight candidates (if any) for `/sdd-engineering:engineering-insights`. Next step for the user: review → approve → the `sdd-engineering:implementation-planner` agent with the spec path.
+Short: spec path, Spec ID, status, counts (stories, ACs, edge cases, open questions, UX proposals by status), the open questions and NFRs without an AC that still block `approved`, and insight candidates (if any) for `/sdd-engineering:engineering-insights`. Next step for the user: review → approve → the `sdd-engineering:implementation-planner` agent with the spec path.

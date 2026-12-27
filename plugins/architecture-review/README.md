@@ -20,7 +20,7 @@ Example: "Review my changes with architecture-review:architecture-reviewer, base
 ## Install
 
 ```bash
-claude plugin marketplace add Volodymyr-Hula/dev-digest-ai-marketplace --scope project
+claude plugin marketplace add https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace.git --scope project
 claude plugin install architecture-review@dev-digest-ai-marketplace --scope project
 ```
 

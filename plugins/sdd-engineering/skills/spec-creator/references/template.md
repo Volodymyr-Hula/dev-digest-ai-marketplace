@@ -31,7 +31,7 @@ Grouped by user story. Format per references/ears.md.
 - **EC-01** <state or input> → expected behaviour: AC-00N | open question Q-0N.
 
 ## Non-functional requirements
-- **NFR-01** [performance | accessibility | i18n | security | reliability | observability | limits] <measurable requirement>. (Sources: …)
+- **NFR-01** [performance | accessibility | i18n | security | reliability | observability | limits] <measurable requirement>. (Sources: …; Verified by: AC-NNN)
 
 ## Module contracts
 Every place where data crosses a module boundary for this feature.

@@ -1,5 +1,5 @@
 import { CopyCommand } from '../components/CopyCommand';
-import { addCommand, installCommand, repositoryName, sourceUrl } from '../install';
+import { addCommand, installCommand, marketplaceUrl, sourceUrl } from '../install';
 import type { CatalogIndex } from '../types';
 
 export function GettingStartedPage({ index }: { index: CatalogIndex }) {
@@ -24,7 +24,7 @@ export function GettingStartedPage({ index }: { index: CatalogIndex }) {
 
       <h2>For a whole team</h2>
       <p>These terminal commands write the choice into the project’s settings, so that you can commit it:</p>
-      <CopyCommand command={`claude plugin marketplace add ${repositoryName(index)} --scope project`} label="Copy project marketplace" />
+      <CopyCommand command={`claude plugin marketplace add ${marketplaceUrl(index)} --scope project`} label="Copy project marketplace" />
       <CopyCommand command={`claude plugin install ${example.name}@${market} --scope project`} label="Copy project install" />
 
       <h2>Update</h2>

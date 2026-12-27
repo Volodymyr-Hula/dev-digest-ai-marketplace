@@ -12,10 +12,12 @@ Spec-driven development in five steps: spec, plan, implementation with tests, in
 
 `run-plan` and `workflow-retro` start only when you call them.
 
+A spec can be approved once every non-functional requirement names an acceptance criterion that verifies it. Until then it stays `draft`, and `spec-creator` proposes the missing criterion. Specs approved before 1.1.0 stay valid.
+
 ## Install
 
 ```bash
-claude plugin marketplace add Volodymyr-Hula/dev-digest-ai-marketplace --scope project
+claude plugin marketplace add https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace.git --scope project
 claude plugin install sdd-engineering@dev-digest-ai-marketplace --scope project
 ```
 

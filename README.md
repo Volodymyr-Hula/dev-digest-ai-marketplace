@@ -14,9 +14,11 @@ Browse and search them in the [catalog](https://volodymyr-hula.github.io/dev-dig
 ## Install
 
 ```bash
-claude plugin marketplace add Volodymyr-Hula/dev-digest-ai-marketplace --scope project
+claude plugin marketplace add https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace.git --scope project
 claude plugin install sdd-engineering@dev-digest-ai-marketplace --scope project
 ```
+
+Use the full address: with the short `owner/repo` form Claude Code looks up dependency versions over SSH and shows a warning if you have no SSH key.
 
 Dependencies are installed automatically. Start a new session or run `/reload-plugins`, then read the [workflow](plugins/sdd-engineering/README.md).
 

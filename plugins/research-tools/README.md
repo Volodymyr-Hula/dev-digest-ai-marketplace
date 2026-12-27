@@ -9,7 +9,7 @@ The reply is one JSON block: `answer`, `findings`, `gaps`, `sources`.
 ## Install
 
 ```bash
-claude plugin marketplace add Volodymyr-Hula/dev-digest-ai-marketplace --scope project
+claude plugin marketplace add https://github.com/Volodymyr-Hula/dev-digest-ai-marketplace.git --scope project
 claude plugin install research-tools@dev-digest-ai-marketplace --scope project
 ```
 
