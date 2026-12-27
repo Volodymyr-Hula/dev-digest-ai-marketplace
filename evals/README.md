@@ -42,6 +42,20 @@ A grader whose name starts with `crit-` checks a mistake that must never happen:
 
 A case runs once, and every grader has to pass. When one fails, read the trace first. If the plugin or the case is wrong, fix it and run the case again. If neither is, and only a non-critical grader failed (`REPEAT`), run it two more times: the grader has to pass in two of three. After a change, run every case it touches again. Report "1 of 1", not a percentage: one run shows that something can work, not how often it does.
 
+## Results for sdd-engineering 1.1.0
+
+Version 1.1.0 changes only `spec-creator`: a spec is approved when every NFR names a criterion that verifies it. These are the cases that use this skill, one run each on 2026-12-26 and 27, Claude Code 2.1.358, `claude-sonnet-5-6`:
+
+| Case | 1.0.0 | 1.1.0 |
+|---|---|---|
+| `nfr-without-ac` | **fail**, as expected: the spec was approved | pass: it stays `draft`, and the reply names `NFR-01` |
+| `nfr-with-ac` | pass | pass |
+| `smoke-spec` | pass | pass |
+| `spec-asks-first` | pass | pass |
+| `spec-and-plan` | pass (5 of 5) | pass |
+
+The column 1.0.0 was run on the tag or on a commit with the same skills and agents. The other cases do not use `spec-creator` and were not repeated. The runs for 1.1.0, with `nfr-with-ac` on 1.0.0, cost $1.11.
+
 ## Write a case
 
 - Start from `_fixture` with the helpers in `_lib/setup.sh`.
